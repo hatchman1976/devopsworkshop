@@ -1,0 +1,5 @@
+personal_aws_account_id = "736654693886"
+aws_region              = "us-east-1"
+domain_name             = "devopsworkshop.hatchman76.com"
+root_domain             = "hatchman76.com"
+cloudfront_price_class  = "PriceClass_100"

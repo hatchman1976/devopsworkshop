@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Reading, exercises and source links for Andrew Hatch's graduate DevOps, platform engineering and SRE workshop." />
+  <meta name="theme-color" content="#b3d9ff" />
+  <title>Workshop resources · Andrew Hatch</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="reading-page">
+<main>
+  <p><a href="/">← Back to the presentation</a></p>
+  <h1>Your first role in DevOps, platform engineering &amp; SRE</h1>
+  <p>Reading and practice from Andrew Hatch's graduate workshop. Interview formats and role expectations vary by employer. Source links checked 6 November 2026.</p>
+
+  <h2>The work</h2>
+  <ul>
+    <li><a href="https://aws.amazon.com/devops/what-is-devops/">AWS: What is DevOps?</a> Collaboration, automation and the software lifecycle.</li>
+    <li><a href="https://tag-app-delivery.cncf.io/wgs/platforms/glossary/">CNCF platform glossary</a> and <a href="https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/">platform engineering maturity model</a>. Platforms as products for internal users.</li>
+    <li><a href="https://sre.google/sre-book/introduction/">Google SRE introduction</a>. Software engineering applied to operating services.</li>
+    <li><a href="https://sre.google/sre-book/eliminating-toil/">Google SRE: Eliminating Toil</a>. Repetitive operational work and engineering to reduce it.</li>
+    <li><a href="https://sre.google/workbook/implementing-slos/">Google SRE Workbook: Implementing SLOs</a>. User-facing indicators, objectives and error budgets.</li>
+    <li><a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE: Monitoring Distributed Systems</a>. Latency, traffic, errors and saturation.</li>
+    <li><a href="https://aws.amazon.com/compliance/shared-responsibility-model/">AWS shared responsibility model</a>. Responsibilities retained when using cloud services.</li>
+    <li>Kubernetes documentation: <a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/">Pod lifecycle</a>, <a href="https://kubernetes.io/docs/concepts/services-networking/service/">Services</a>, <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">resource management</a> and <a href="https://kubernetes.io/docs/concepts/windows/intro/">Windows containers</a>.</li>
+  </ul>
+
+  <h2>CVs and interviews</h2>
+  <ul>
+    <li><a href="https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse">Greenhouse: Unsuccessful resume parse</a>. Simple structure helps parsing. This does not establish a universal ATS score.</li>
+    <li><a href="https://support.greenhouse.io/hc/en-us/articles/360000653472-Auto-reject">Greenhouse: Auto-reject</a>. An example of configurable screening questions, separate from CV parsing.</li>
+    <li><a href="https://careerservices.fas.harvard.edu/resources/hes-create-impactful-resumes-and-cover-letters/">Harvard: Impactful resumes and cover letters</a>. Tailoring, factual statements and specific evidence.</li>
+    <li><a href="https://www.keele.ac.uk/careers/students/adviceandguidance/makingapplications/">Keele: Making applications</a>. CV length and format depend on the applicant, employer and context.</li>
+    <li><a href="https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing">Microsoft: Technical interviews</a>. Clarification, coding, tests, networking and distributed systems.</li>
+    <li><a href="https://handbook.gitlab.com/job-description-library/engineering/infrastructure/site-reliability-engineer/">GitLab SRE job family</a>. One employer's example of role expectations and interview stages.</li>
+  </ul>
+
+  <h2>AI and engineering judgment</h2>
+  <ul>
+    <li><a href="https://srecon26.hatchman76.com/">Andrew Hatch's SREcon26 presentation</a> and <a href="https://qcon26.hatchman76.com/">QCon26 presentation</a>. Presenter background, reused artwork and the discussion of expertise and AI.</li>
+    <li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic: Building effective agents</a>. Routing, parallel work, verification and complexity tradeoffs.</li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/extended-thinking">Claude extended thinking documentation</a>. An example of model-specific reasoning controls and tradeoffs.</li>
+    <li><a href="https://opensource.org/ai/open-source-ai-definition">Open Source Initiative: Open Source AI Definition</a>. Why access to weights alone does not establish open source status.</li>
+    <li><a href="https://docs.openclaw.ai/concepts/multi-agent">OpenClaw: Multi-agent routing</a>. An optional agent-runtime example. It is not a language model or a fine-tuning method.</li>
+  </ul>
+
+  <h2>Practice exercises</h2>
+  <p>These are original fictional workshop examples. Use a disposable local environment and synthetic data. No production credentials or infrastructure are needed.</p>
+
+  <h3>1. A CV bullet you can defend · 5 minutes</h3>
+  <p>In a fictional course project, you wrote deployment automation for a team API. Manual setup took 20 minutes and your script took 5 minutes across five repeated lab setups. Write one bullet for a platform role. Your partner asks two questions about the evidence.</p>
+  <p>Discuss the same scope for both timings, the test environment, individual contribution and any remaining manual steps. Never present these fictional results as your own experience.</p>
+
+  <h3>2. Error counts by service · 8 minutes</h3>
+  <pre><code>{"service":"api","status":503}
+{"service":"web","status":200}
+not-json
+{"service":"api","status":500}</code></pre>
+  <p>Read JSON objects, one per line. A valid record has a nonempty string <code>service</code> and an integer HTTP <code>status</code> from 100 to 599. Extra fields are allowed. Invalid JSON, blank lines, missing fields, wrong types or values outside that range count as malformed. Boolean values are not valid status codes.</p>
+  <p>Count 500–599 errors by service, report malformed lines without crashing and return only services with errors, sorted by name. The sample produces <code>api = 2</code> and one malformed record. Explain the plan and test empty input, boundary codes, missing fields and wrong types. Then discuss streaming and memory use.</p>
+
+  <h3>3. Workshop registration · 8 minutes</h3>
+  <p>A campus event has 200 places. Registration opens at noon. Avoid duplicate bookings and overselling. Email can arrive later. Clarify workload and success criteria, then sketch a simple design.</p>
+  <p>Add a traffic spike, a lost response after a successful booking or a failed email dependency. Discuss transactions, idempotency, overload, access control, observability, recovery and cost. Explain each component's purpose.</p>
+
+  <h3>4. Latency after a release · 5 minutes</h3>
+  <p>p95 response time rises from 200 ms to 1.5 seconds, errors stay flat and database connection use approaches its limit. Choose the next evidence, a safe mitigation and a way to verify user recovery.</p>
+  <p>Ask about traffic mix, affected endpoints, traces, connection waits, database load and the change timeline. Consider whether scaling would add pressure to the database. Communicate impact and uncertainty. Do not execute live operational changes.</p>
+
+  <h3>5. An AI-generated command · 5 minutes</h3>
+  <p>Discussion only. Do not execute this command:</p>
+  <pre><code>find /var/log -type f -mtime +7 -delete</code></pre>
+  <p>Explain each flag and the action's scope. Ask about target environment, authorisation, retention, active logs, backups and recovery. What would you inspect first? Would a managed rotation policy be more appropriate? A preview helps inspect matches but does not itself authorise deletion.</p>
+
+  <h2>A practical next step</h2>
+  <p>Choose one role description. Tailor an honest CV, improve one explainable project and practise one technical conversation with a partner. Record the decisions, evidence and lessons.</p>
+  <p><a href="https://github.com/hatchman1976/devopsworkshop">Workshop source</a> · Andrew Hatch · @hatchman76</p>
+</main>
+</body>
+</html>

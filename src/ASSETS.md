@@ -1,0 +1,14 @@
+# Asset provenance
+
+This website uses the same presentation typography and pale blue canvas as the presenter's recent QCon and SREcon projects. All runtime assets are hosted with the site. No third-party font service, CDN, tracking or remote image request is needed.
+
+- `vendor/impress.js/`: MIT-licensed Impress.js runtime copied from `hatchman1976/qcon26`; the upstream license is retained alongside it. Upstream: https://github.com/impress/impress.js
+- `fonts/comic-neue-regular.woff2` and `comic-neue-bold.woff2`: Comic Neue, reused from QCon26. Upstream: https://fonts.google.com/specimen/Comic+Neue
+- `fonts/srecon26-archivo-black-400-normal.woff2`: Archivo Black, reused from QCon26. Upstream: https://fonts.google.com/specimen/Archivo+Black
+- `fonts/open-sans.woff2`: Open Sans, reused from QCon26. Upstream: https://fonts.google.com/specimen/Open+Sans
+- Font license texts are retained in `fonts/` (SIL Open Font License).
+- `images/Australia.png`, `usa.png`, `thousand-eyes.png`: existing WHOAMI assets from `hatchman1976/qcon26`, also present in SREcon26. Logos remain the property of their owners.
+- `images/ai-toolbox.png`, `ai-armchair-expert.png`: existing illustrations from `hatchman1976/srecon26` reused for the presenter's AI discussion. They are illustrations, not documentary photographs.
+- The favicon uses the workshop's tools emoji. Emoji appearance depends on the operating system.
+
+Presentation artwork is reused for this workshop at the presenter's request. This file does not grant broader rights to logos or artwork.
