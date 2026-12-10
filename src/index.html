@@ -11,56 +11,77 @@
 </head>
 <body class="impress-not-supported">
   <p class="fallback-message">Use a current browser for the presentation, or open the <a href="/resources.html">workshop resources</a>. JavaScript is required for slide navigation.</p>
+  <button id="workshop-menu" type="button" aria-label="Slide menu" aria-haspopup="dialog" aria-controls="contents-dialog"><span class="menu-icon" aria-hidden="true">☰</span><span class="menu-label">Slide menu</span></button>
   <main id="impress" data-width="1024" data-height="768" data-min-scale="0" data-max-scale="2" data-transition-duration="650" data-perspective="1000">
 
     <section class="step title-slide" id="welcome" data-x="0" data-y="0" data-chapter="Welcome">
       <div class="title-emoji" aria-hidden="true">🛠️ ☁️ 🚦</div>
-      <h1>Your first role in<br />DevOps, platform<br />engineering &amp; SRE</h1>
+      <h1>Your first role in <br />DevOps, platform <br />engineering &amp; SRE</h1>
       <p class="subtitle">A workshop for curious graduates</p>
       <p class="speaker">Andrew Hatch <span>@hatchman76</span></p>
       <div class="notes">
         <p>Welcome. The session focuses on what these jobs involve, how to show useful evidence and how to approach interviews. This is a workshop, so discussion and explaining reasoning matter more than perfect answers.</p>
-        <p>Suggested format: 90 minutes including exercises and questions. A shorter route is listed in README.md. Ask participants to use only fictional or personal lab examples. No production access is needed.</p>
+        <p>The suggested format is 90 minutes with time for questions. The README lists shorter routes through the deck.</p>
       </div>
     </section>
 
-    <section class="step" id="room-check" data-x="1500" data-y="0" data-chapter="Welcome">
-      <h2>A quick room check</h2>
-      <div class="big-emoji" aria-hidden="true">🙋</div>
-      <p class="lead">What have you enjoyed building,<br />fixing or figuring out?</p>
-      <p>A university project, a home lab, a part-time job<br />or the bug that kept you awake all night.</p>
-      <p class="prompt">One minute with the person beside you.</p>
+    <section class="step" id="workshop-qa" data-x="1500" data-y="0" data-chapter="Welcome">
+      <h2>Workshop Q&amp;A</h2>
+      <p class="lead">Post all your questions in Zoom’s Q&amp;A box.</p>
+      <figure class="zoom-qa-example">
+        <img src="/images/zoom-qa-reference.png" width="290" height="88" alt="An arrow points to the Zoom Q&amp;A button, immediately to the left of Chat." />
+      </figure>
+      <p>We’ll answer as many as time allows<br />at the end of the workshop.</p>
       <div class="notes">
-        <p>Invite a few answers. Listen for debugging, collaboration, curiosity and improving a repeated task. Link those experiences to engineering work later in the session.</p>
-        <p>No previous cloud job is required. There is no expectation that graduates arrive knowing every technology mentioned today.</p>
+        <p>Point out the Q&amp;A button in the Zoom toolbar. Invite attendees to submit questions throughout the workshop, then select questions from the Q&amp;A box for the closing discussion.</p>
       </div>
     </section>
 
-    <section class="step" id="whoami" data-x="3000" data-y="0" data-chapter="About Andrew">
+    <section class="step whoami-slide" id="whoami" data-x="3000" data-y="0" data-chapter="About Andrew">
       <h2>WHOAMI</h2>
-      <div class="geography">
-        <figure><img src="/images/Australia.png" alt="Map of Australia" /><figcaption>Australia</figcaption></figure>
-        <span class="journey-mark" aria-hidden="true">✈️</span>
-        <figure><img src="/images/usa.png" alt="Map of the United States" /><figcaption>United States</figcaption></figure>
+      <div class="whoami-map whoami-australia" data-substep="1">
+        <img src="/images/Australia.png" width="280" alt="Australia" />
+        <img class="whoami-pin" src="/images/map-pin-red-hi.png" width="30" alt="" />
       </div>
-      <div class="bio-line"><img src="/images/thousand-eyes.png" alt="Cisco ThousandEyes" /><p>Software engineering &amp; SRE<br />15 years in engineering management</p></div>
-      <p class="handle">@hatchman76</p>
+      <div class="whoami-map whoami-usa" data-substep="2">
+        <img src="/images/usa.png" width="280" alt="United States" />
+        <img class="whoami-pin" src="/images/map-pin-red-hi.png" width="30" alt="" />
+      </div>
+      <img class="whoami-employer" src="/images/thousand-eyes.png" width="200" alt="Cisco ThousandEyes" data-substep="3" />
+      <p class="whoami-role" data-substep="4">SWE/SRE Engineering Manager 15 years.</p>
+      <img class="whoami-aws" src="/images/aws.png" width="170" alt="AWS" data-substep="5" />
+      <div class="whoami-icon whoami-data-centre" data-substep="6">
+        <img src="/images/new-data-centre.png" width="150" alt="Data centre" />
+      </div>
+      <div class="whoami-icon whoami-linkedin" data-substep="7">
+        <img src="/images/Linkedin-Logo.png" width="80" alt="LinkedIn" />
+      </div>
+      <div class="whoami-social">
+        <div class="whoami-social-icons">
+          <img src="/images/medium-blog-icon.png" width="90" alt="Medium" data-substep="8" />
+          <span class="whoami-icon whoami-bluesky" data-substep="9">
+            <img src="/images/logo-bluesky.png" width="90" alt="Bluesky" />
+          </span>
+        </div>
+        <p class="handle" data-substep="10">@hatchman76</p>
+      </div>
       <div class="notes">
-        <p>Introduce the Australia and United States connection, Cisco ThousandEyes, AWS and data centre experience. The existing deck says “SWE/SRE Engineering Manager 15 years.” This does not claim 15 years at ThousandEyes.</p>
-        <p>Source: <a href="https://github.com/hatchman1976/srecon26/blob/main/src/index.html#L111-L152">SREcon26 WHOAMI</a>. Artwork is reused from the presenter's existing decks.</p>
+        <p>Australia, US. Cisco ThousandEyes, AWS and data centres. 15 years in engineering management.</p>
+        <p>Adapted from <a href="https://github.com/hatchman1976/qcon26/blob/c28fdb0fa3864dfb8a7aeb50c5337fe2af98b634/src/index.html#L86-L172">QCon26 WHOAMI</a>.</p>
       </div>
     </section>
 
     <section class="step" id="career-journey" data-x="4500" data-y="0" data-chapter="About Andrew">
       <h2>Roles along the way</h2>
       <ol class="career-list">
-        <li><span aria-hidden="true">🔎</span> Testing &amp; business analysis</li>
-        <li><span aria-hidden="true">💻</span> Development &amp; technical architecture</li>
-        <li><span aria-hidden="true">🔗</span> Integration &amp; configuration management</li>
-        <li><span aria-hidden="true">🛠️</span> DevOps &amp; platform engineering</li>
-        <li><span aria-hidden="true">👥</span> Software &amp; SRE engineering leadership</li>
+        <li data-substep="1"><span aria-hidden="true">🔎</span> Testing &amp; business analysis</li>
+        <li data-substep="2"><span aria-hidden="true">💻</span> Development &amp; technical architecture</li>
+        <li data-substep="3"><span aria-hidden="true">🔗</span> Integration &amp; configuration management</li>
+        <li data-substep="4"><span aria-hidden="true">🛠️</span> DevOps &amp; platform engineering</li>
+        <li data-substep="5"><span aria-hidden="true">👥</span> Software &amp; SRE engineering leadership</li>
       </ol>
-      <p class="takeaway">Your first job does not have to define your whole career.</p>
+      <p class="takeaway" data-substep="6">Your first job does not have to define your whole career.</p>
+      <p class="takeaway career-callout" data-substep="7"><span aria-hidden="true">🧑‍🍳</span> I was actually a Manager when I was 20 years old!</p>
       <div class="notes">
         <p>Use these role groups as prompts for personal stories. They summarise role credits in the QCon deck, rather than a dated employment timeline. Do not imply that each role followed directly after the previous one.</p>
         <p>Explain a skill carried between roles: testing taught evidence and failure modes, development taught maintainable automation, and architecture and operations taught tradeoffs. These are discussion prompts for the presenter to personalise.</p>
@@ -70,12 +91,12 @@
 
     <section class="step" id="intersection" data-x="6000" data-y="0" data-chapter="The work">
       <h2>Software meets systems</h2>
-      <p class="lead">We write software to make<br />services easier to run reliably.</p>
+      <p class="lead" data-substep="1">We write software to make<br />services easier to run reliably.</p>
       <div class="two-col">
-        <div><h3>Software engineering</h3><p>Code, tests, APIs, version control<br />and repeatable delivery.</p></div>
-        <div><h3>Infrastructure</h3><p>Operating systems, networks,<br />compute, storage and cloud.</p></div>
+        <div><h3 data-substep="2">Software engineering <span aria-hidden="true">💻</span></h3><p data-substep="3">Code, tests, APIs, version control<br />and repeatable delivery.</p></div>
+        <div><h3 data-substep="2">Infrastructure <span aria-hidden="true">☁️</span></h3><p data-substep="4">Operating systems, networks,<br />compute, storage and cloud.</p></div>
       </div>
-      <p class="takeaway">People, feedback and operational judgment connect them.</p>
+      <p class="takeaway" data-substep="5">People, feedback and operational judgment connect them.</p>
       <div class="notes">
         <p>These jobs operate at the intersection of software engineering and infrastructure. Racking servers, cabling, VLANs and routes may be relevant, but the remit also includes writing and maintaining software that improves how systems run.</p>
         <p>Experienced engineers need depth in the systems they own. Graduates should show sound foundations, safe problem solving and the ability to learn, rather than claim expert knowledge of every layer.</p>
@@ -88,12 +109,12 @@
       <table class="roles-table">
         <thead><tr><th>Area</th><th>A common focus</th></tr></thead>
         <tbody>
-          <tr><th>DevOps 🛠️</th><td>Improve the path from a code change to a service in use.</td></tr>
-          <tr><th>Platform 🧰</th><td>Build useful self-service capabilities for other engineers.</td></tr>
-          <tr><th>SRE 🚦</th><td>Engineer reliability around user needs, risk and safe change.</td></tr>
+          <tr data-substep="1"><th>DevOps 🛠️</th><td>Improve the path from a code change to a service in use.</td></tr>
+          <tr data-substep="2"><th>Platform 🧰</th><td>Build useful self-service capabilities for other engineers.</td></tr>
+          <tr data-substep="3"><th>SRE 🚦</th><td>Engineer reliability around user needs, risk and safe change.</td></tr>
         </tbody>
       </table>
-      <p class="takeaway">Read the responsibilities. Titles overlap between employers.</p>
+      <p class="takeaway" data-substep="4">Read the responsibilities. Titles overlap between employers.</p>
       <div class="notes">
         <p>DevOps describes a set of cultural and technical practices as well as appearing in job titles. Platform engineering treats shared capabilities as a product for internal users. SRE applies software engineering to reliable service operation.</p>
         <p>On-call, cloud provisioning, CI/CD and Kubernetes may appear in all three. Ask who the users are, what the team owns and how success is measured.</p>
@@ -103,13 +124,13 @@
 
     <section class="step" id="foundations" data-x="9000" data-y="0" data-chapter="The work">
       <h2>Your degree is a foundation</h2>
-      <ul class="icon-list">
-        <li>💻 Programming, algorithms and data structures</li>
-        <li>🐧 Operating systems and resource management</li>
-        <li>🌐 Networking, databases and distributed systems</li>
-        <li>🤝 Team projects, communication and learning</li>
+      <ul class="icon-list spaced-list">
+        <li data-substep="1">💻 Programming, algorithms and data structures</li>
+        <li data-substep="2">🐧 Operating systems and resource management</li>
+        <li data-substep="3">🌐 Networking, databases and distributed systems</li>
+        <li data-substep="4">🤝 Team projects, communication and learning</li>
       </ul>
-      <p class="takeaway">Practice connects these subjects to running real services.</p>
+      <p class="takeaway" data-substep="5">Practice connects these subjects to running real services.</p>
       <div class="notes">
         <p>Computer science and related courses often teach many of the foundations. There is no single required degree or course route. Relevant specialist courses and other pathways exist.</p>
         <p>Distributed systems questions include partial failure, concurrency, consistency, replication, timeouts and retries. Learn why these matter before memorising product names. Read a request path, observe a failure in a lab and explain the evidence.</p>
@@ -119,12 +140,18 @@
 
     <section class="step" id="request-path" data-x="10500" data-y="0" data-chapter="The work">
       <h2>One request, many dependencies</h2>
-      <p class="lead">“The website is slow.”</p>
-      <ol class="request-path"><li>Browser</li><li>DNS &amp; TLS</li><li>Load balancer</li><li>Application</li><li>Database</li></ol>
-      <p>Which part is slow? What would you measure?<br />What happens when one dependency fails?</p>
-      <p class="prompt">Pick one hypothesis and one piece of evidence.</p>
+      <p class="lead" data-substep="1">“The website is slow.”</p>
+      <ol class="request-path">
+        <li data-substep="2">Browser</li>
+        <li data-substep="3">DNS &amp; TLS</li>
+        <li data-substep="4">Load balancer</li>
+        <li data-substep="5">Application</li>
+        <li data-substep="6">Database</li>
+      </ol>
+      <p><span data-substep="7">Which part is slow?</span> <span data-substep="8">What would you measure?</span><br /><span data-substep="9">What happens when one dependency fails?</span></p>
+      <p class="takeaway" data-substep="10">A useful hypothesis points to evidence you can check.</p>
       <div class="notes">
-        <p>Ask for concrete measurements: name resolution time, TLS handshake time, load balancer response time, application traces, queue depth, database latency or resource pressure. A browser symptom does not identify the failing component.</p>
+        <p>Walk through concrete measurements such as name resolution time, TLS handshake time, load balancer response time, application traces, queue depth, database latency or resource pressure. A browser symptom does not identify the failing component.</p>
         <p>Introduce partial failure: some requests can succeed while others time out. An unbounded retry can increase load and make the situation worse. Emphasise evidence and dependency relationships.</p>
         <p>Source: <a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE monitoring distributed systems</a>.</p>
       </div>
@@ -133,10 +160,20 @@
     <section class="step" id="toil" data-x="12000" data-y="0" data-chapter="The work">
       <h2>Repetitive work is an engineering signal</h2>
       <div class="two-col">
-        <div><h3>Recurring toil 🔁</h3><p>Copying the same configuration.<br />Restarting the same failing job.<br />Creating every account by hand.</p></div>
-        <div><h3>Engineering response 🛠️</h3><p>Reusable, tested configuration.<br />A fix for the failure mechanism.<br />A safe self-service workflow.</p></div>
+        <div>
+          <h3 data-substep="1">Recurring toil 🔁</h3>
+          <p data-substep="2">Copying the same configuration.</p>
+          <p data-substep="4">Restarting the same failing job.</p>
+          <p data-substep="6">Creating every account by hand.</p>
+        </div>
+        <div>
+          <h3 data-substep="1">Engineering response 🛠️</h3>
+          <p data-substep="3">Reusable, tested configuration.</p>
+          <p data-substep="5">A fix for the failure mechanism.</p>
+          <p data-substep="7">A safe self-service workflow.</p>
+        </div>
       </div>
-      <p class="takeaway">Automate repeatable work. Keep room for human judgment.</p>
+      <p class="takeaway" data-substep="8">Automate repeatable work. Keep room for human judgment.</p>
       <div class="notes">
         <p>Google describes toil as operational work that is repetitive, automatable, reactive, lacks enduring value and grows with service size. Not every manual action meets that definition. Exploration, an incident decision or a reviewed one-off operation can be worthwhile.</p>
         <p>Automation itself needs ownership, tests, permissions, useful failure messages and a recovery path. A loop that repeats a bad action faster has not solved the engineering problem.</p>
@@ -146,30 +183,32 @@
 
     <section class="step" id="portfolio" data-x="13500" data-y="0" data-chapter="The work">
       <h2>A small project with depth</h2>
-      <p class="lead">Build a service you can explain.</p>
+      <p class="lead" data-substep="1">Build a service you can explain.</p>
       <ul class="icon-list">
-        <li>📦 Code, a clear README and focused tests</li>
-        <li>⚙️ Repeatable setup and delivery</li>
-        <li>📊 Useful logs, metrics and a reliability target</li>
-        <li>🧪 One failure experiment and what you learned</li>
+        <li data-substep="2">📦 Code, a clear README and focused tests</li>
+        <li data-substep="3">⚙️ Repeatable setup and delivery</li>
+        <li data-substep="4">📊 Useful logs, metrics and a reliability target</li>
+        <li data-substep="5">🧪 One failure experiment and what you learned</li>
+        <li data-substep="6">✍️ Explain what you built or learned in a blog post, a recorded conference talk, or a short video you make yourself.</li>
       </ul>
       <div class="notes">
         <p>A small API, queue worker or static website can support a good discussion. Explain what you built, what you borrowed, what AI helped with and how you checked it. A university or group project is valid evidence when individual contributions are clear.</p>
         <p>Optional additions include a cost estimate, architecture sketch, rollback procedure, cleanup instructions and a short incident report from a disposable lab. Keep credentials and private data out of public repositories. Avoid building an expensive lab merely to collect product names.</p>
+        <p>A short walkthrough can start with “Here’s how I reproduced a failing deployment, what I measured, and what I changed.”</p>
       </div>
     </section>
 
     <section class="step" id="interview-map" data-x="15000" data-y="0" data-chapter="CVs & interviews">
       <h2>The interview menu</h2>
       <ol class="interview-list">
-        <li><strong>Recruiter screen</strong><span>Motivation, fit and logistics</span></li>
-        <li><strong>Hiring manager</strong><span>Experience, judgment and teamwork</span></li>
-        <li><strong>Technical task</strong><span>Practical work, sometimes at home</span></li>
-        <li><strong>Coding</strong><span>Problem solving through working code</span></li>
-        <li><strong>System design</strong><span>Requirements, tradeoffs and failure</span></li>
-        <li><strong>SRE fundamentals</strong><span>Reliability and operational reasoning</span></li>
+        <li data-substep="1"><strong>Recruiter screen</strong><span>Motivation, fit and logistics</span></li>
+        <li data-substep="2"><strong>Hiring manager</strong><span>Experience, judgment and teamwork</span></li>
+        <li data-substep="3"><strong>Technical task</strong><span>Practical work, sometimes at home</span></li>
+        <li data-substep="4"><strong>Coding</strong><span>Problem solving through working code</span></li>
+        <li data-substep="5"><strong>System design</strong><span>Requirements, tradeoffs and failure</span></li>
+        <li data-substep="6"><strong>SRE fundamentals</strong><span>Reliability and operational reasoning</span></li>
       </ol>
-      <p class="small-callout">Rounds may be combined, reordered or omitted.</p>
+      <p class="takeaway" data-substep="7">Rounds may be combined, reordered or omitted.</p>
       <div class="notes">
         <p>This is a common menu, not a universal sequence. Some organisations use several technical conversations, while others use one practical discussion. Depth should reflect the job and seniority.</p>
         <p>Ask the recruiter about the actual stages, expected duration, evaluation criteria, accommodations and permitted tools or AI. Do this before preparing for a particular format.</p>
@@ -179,13 +218,13 @@
 
     <section class="step" id="ats" data-x="16500" data-y="0" data-chapter="CVs">
       <h2>Your CV has two audiences</h2>
-      <p class="lead">The applicant tracking system<br />and the person reading it.</p>
+      <p class="lead" data-substep="1">The applicant tracking system<br />and the person reading it.</p>
       <ul class="icon-list">
-        <li>📄 Simple layout, standard headings, selectable text</li>
-        <li>🔎 Relevant skills described in the role's language</li>
-        <li>✅ Clear evidence of what you actually did</li>
+        <li data-substep="2">📄 Simple layout, standard headings, selectable text</li>
+        <li data-substep="3">🔎 Relevant skills described in the role's language</li>
+        <li data-substep="4">✅ Clear evidence of what you actually did</li>
       </ul>
-      <p class="small-callout">ATS products vary. There is no universal “pass score”.</p>
+      <p class="takeaway" data-substep="5">ATS products vary. There is no universal “pass score”.</p>
       <div class="notes">
         <p>Optimise for parseability and relevant evidence first. Use one column, consistent dates and ordinary headings such as Education, Experience, Projects and Skills. Keep contact details in the document body. Follow the requested file format. Check parsed fields or an application preview when offered.</p>
         <p>Graphics, text boxes, tables, headers, footers and image-only files can cause parsing problems. An ATS may store and search applications, and employers may configure screening questions. Do not promise that all systems score CVs or reject them through a single keyword threshold.</p>
@@ -198,12 +237,13 @@
       <table>
         <thead><tr><th>The role emphasises…</th><th>Bring forward evidence of…</th></tr></thead>
         <tbody>
-          <tr><td>Kubernetes platform</td><td>Containers, deployment and troubleshooting</td></tr>
-          <tr><td>Windows automation</td><td>PowerShell, services and repeatable configuration</td></tr>
-          <tr><td>Cloud reliability</td><td>IAM, networking, observability and recovery</td></tr>
+          <tr data-substep="1"><td>Kubernetes platform</td><td>Containers, deployment and troubleshooting</td></tr>
+          <tr data-substep="2"><td>Windows automation</td><td>PowerShell, services and repeatable configuration</td></tr>
+          <tr data-substep="3"><td>Cloud reliability</td><td>IAM, networking, observability and recovery</td></tr>
         </tbody>
       </table>
-      <p class="takeaway">Match emphasis honestly. Keep the underlying facts consistent.</p>
+      <p class="takeaway" data-substep="4">Match emphasis honestly. Keep the underlying facts consistent.</p>
+      <p class="small-callout" data-substep="5">Link to one relevant post or recording alongside the project it explains.</p>
       <div class="notes">
         <p>Read the essential responsibilities and select the most relevant projects, internships or coursework. Use the employer's terminology when it truthfully describes the work. A personal project can be useful evidence when clearly labelled.</p>
         <p>Keep a longer private master record, then create a concise version for each application. A gap is a preparation opportunity, rather than a reason to invent experience or repeat keywords without context.</p>
@@ -211,11 +251,13 @@
       </div>
     </section>
 
-    <section class="step" id="cv-length" data-x="19500" data-y="0" data-chapter="CVs">
+    <section class="step spaced-points" id="cv-length" data-x="19500" data-y="0" data-chapter="CVs">
       <h2>Two pages is a useful target</h2>
-      <div class="big-emoji" aria-hidden="true">📄 📄</div>
-      <p>Make relevant evidence easy to find.<br />Give the strongest projects enough space.<br />Remove repetition and vague claims.</p>
-      <p class="takeaway">A strong single page can work for a new graduate.</p>
+      <div class="big-emoji" aria-hidden="true" data-substep="1">📄 📄</div>
+      <p data-substep="2">Make relevant evidence easy to find.</p>
+      <p data-substep="3">Give the strongest projects enough space.</p>
+      <p data-substep="4">Remove repetition and vague claims.</p>
+      <p class="takeaway" data-substep="5">A strong single page can work for a new graduate.</p>
       <div class="notes">
         <p>Use around two pages as a practical target or ceiling for this workshop, while following employer and country conventions. A recent graduate may have one strong page. Some employers explicitly request a particular length or format.</p>
         <p>Do not shrink the type or crowd the page to hit an arbitrary count. Prefer a focused explanation of contribution over a long inventory of technologies. Avoid “world-class”, “excellent” and similar claims with no shared definition or evidence.</p>
@@ -226,9 +268,9 @@
     <section class="step" id="cv-evidence" data-x="21000" data-y="0" data-chapter="CVs">
       <h2>Specific beats impressive-sounding</h2>
       <p class="example-label">Fictional example</p>
-      <blockquote>“World-class cloud engineer delivering excellence.”</blockquote>
-      <p class="evidence-example">“Built a Python health checker for a course project,<br />added timeout tests and documented recovery<br />from a failed dependency.”</p>
-      <p class="takeaway">Work performed. Your contribution. Evidence or learning.</p>
+      <blockquote data-substep="1">“World-class cloud engineer delivering excellence.”</blockquote>
+      <p class="evidence-example" data-substep="2">“Built a Python health checker for a course project,<br />added timeout tests and documented recovery<br />from a failed dependency.”</p>
+      <p class="takeaway" data-substep="3">Work performed. Your contribution. Evidence or learning.</p>
       <div class="notes">
         <p>Ask what a reader can actually assess in each statement. The second bullet creates several useful interview topics: health, timeouts, tests and recovery. It does not need a fabricated percentage to be valuable.</p>
         <p>Keep contributions accurate for group projects. If a result belongs to the whole team, say what the team achieved and which part the candidate owned.</p>
@@ -238,13 +280,13 @@
 
     <section class="step" id="defend-metrics" data-x="22500" data-y="0" data-chapter="CVs">
       <h2>Every number invites a question</h2>
-      <p class="lead">“I reduced latency by 40%.”</p>
+      <p class="lead" data-substep="1">“I reduced latency by 40%.”</p>
       <ul class="questions-list">
-        <li>Which latency? Median, p95 or p99?</li>
-        <li>Compared with what baseline and workload?</li>
-        <li>Measured over what period, using which data?</li>
-        <li>What changed, and what did you personally do?</li>
-        <li>What happened to cost, errors and capacity?</li>
+        <li data-substep="2">Which latency? Median, p95 or p99?</li>
+        <li data-substep="3">Compared with what baseline and workload?</li>
+        <li data-substep="4">Measured over what period, using which data?</li>
+        <li data-substep="5">What changed, and what did you personally do?</li>
+        <li data-substep="6">What happened to cost, errors and capacity?</li>
       </ul>
       <div class="notes">
         <p>Interviewers may choose any specific CV claim for a detailed discussion. Apply the same scrutiny to cloud savings, throughput, traffic, saturation, scaling or capacity planning.</p>
@@ -253,24 +295,26 @@
       </div>
     </section>
 
-    <section class="step exercise" id="cv-exercise" data-x="24000" data-y="0" data-chapter="CVs">
-      <p class="exercise-time">✍️ Pair exercise · 5 minutes</p>
+    <section class="step" id="cv-exercise" data-x="24000" data-y="0" data-chapter="CVs">
       <h2>A CV bullet you can defend</h2>
       <p class="example-label">Fictional course project</p>
-      <p>You wrote deployment automation for a team API.<br />Manual setup took 20 minutes. Your script took 5.<br />You repeated the same lab setup five times.</p>
-      <p class="lead">Write one bullet for a platform role.</p>
-      <p class="prompt">Your partner asks two questions about the evidence.</p>
+      <p data-substep="1">A student automated deployment for a team API.</p>
+      <p data-substep="2">Manual setup took 20 minutes. The script took 5.</p>
+      <p data-substep="3">The student repeated the same lab setup five times.</p>
+      <blockquote data-substep="4">“Wrote and tested deployment automation for a team API, reducing setup time from 20 to 5 minutes across five repeated lab runs.”</blockquote>
       <div class="notes">
-        <p>Possible answer: “Wrote and tested deployment automation for a team API, reducing setup time from 20 to 5 minutes across five repeated lab runs.” The example is fictional and should not be copied as personal experience.</p>
-        <p>Ask whether both timings cover the same steps, whether the environment was reset, which parts the candidate wrote and what still needed manual judgment. Then ask how the candidate would tailor the emphasis to a reliability role. Avoid extrapolating annual savings from five lab runs.</p>
+        <p>Explain why the bullet is defensible. It names the contribution and states the measured improvement with the test scope. The example is fictional and should not be copied as personal experience.</p>
+        <p>Walk through the questions an interviewer might ask about scope, how the lab was reset, which parts the candidate wrote and what still needed manual judgment. Five lab runs establish a result for that setup.</p>
       </div>
     </section>
 
-    <section class="step" id="recruiter" data-x="25500" data-y="0" data-chapter="Interview rounds">
+    <section class="step spaced-points" id="recruiter" data-x="25500" data-y="0" data-chapter="Interview rounds">
       <h2>The recruiter screen</h2>
-      <div class="big-emoji" aria-hidden="true">☎️</div>
-      <p>A short introduction and why this role interests you.<br />Relevant evidence from one or two projects.<br />Location, availability and practical constraints.</p>
-      <p class="takeaway">Ask about the process, scope and preparation.</p>
+      <div class="big-emoji" aria-hidden="true" data-substep="1">☎️</div>
+      <p data-substep="2">A short introduction and why this role interests you.</p>
+      <p data-substep="3">Relevant evidence from one or two projects.</p>
+      <p data-substep="4">Location, availability and practical constraints.</p>
+      <p class="takeaway" data-substep="5">Ask about the process, scope and preparation.</p>
       <div class="notes">
         <p>Prepare a 60–90 second introduction. Explain the connection between interests, demonstrated work and the role. Avoid reading the whole CV aloud.</p>
         <p>Discuss location, work eligibility, start date and compensation expectations as appropriate to the process. Ask about role seniority, team ownership, interview format, expected task duration, accessibility arrangements and AI/tool policy.</p>
@@ -280,12 +324,12 @@
 
     <section class="step" id="hiring-manager" data-x="27000" data-y="0" data-chapter="Interview rounds">
       <h2>The hiring manager conversation</h2>
-      <p class="lead">How do you work with people<br />and make engineering decisions?</p>
+      <p class="lead" data-substep="1">How do you work with people<br />and make engineering decisions?</p>
       <ul class="icon-list">
-        <li>🧩 A project and the part you owned</li>
-        <li>🔎 A difficult bug and the evidence you followed</li>
-        <li>🤝 A disagreement, feedback or a mistake</li>
-        <li>🌱 What changed in your approach afterwards</li>
+        <li data-substep="2">🧩 A project and the part you owned</li>
+        <li data-substep="3">🔎 A difficult bug and the evidence you followed</li>
+        <li data-substep="4">🤝 A disagreement, feedback or a mistake</li>
+        <li data-substep="5">🌱 What changed in your approach afterwards</li>
       </ul>
       <div class="notes">
         <p>Prepare concrete stories from coursework, internships, volunteering or personal projects. A useful structure is situation, task, action, result and reflection. Keep the action and individual contribution clear.</p>
@@ -293,10 +337,14 @@
       </div>
     </section>
 
-    <section class="step" id="technical-task" data-x="28500" data-y="0" data-chapter="Interview rounds">
+    <section class="step spaced-points" id="technical-task" data-x="28500" data-y="0" data-chapter="Interview rounds">
       <h2>The technical task</h2>
-      <p>Clarify the goal and acceptance criteria.<br />Timebox a small, working solution.<br />Include run instructions and focused tests.<br />Explain assumptions and unfinished work.</p>
-      <p class="takeaway">A take-home deserves a clear time budget.</p>
+      <div class="big-emoji" aria-hidden="true" data-substep="1">📋</div>
+      <p data-substep="2">Clarify the goal and acceptance criteria.</p>
+      <p data-substep="3">Timebox a small, working solution.</p>
+      <p data-substep="4">Include run instructions and focused tests.</p>
+      <p data-substep="5">Explain assumptions and unfinished work.</p>
+      <p class="takeaway" data-substep="6">A take-home deserves a clear time budget.</p>
       <div class="notes">
         <p>The task may be live, paired or completed at home. It may involve a script, infrastructure configuration, debugging, a small service or reviewing an existing change.</p>
         <p>Ask what tools, documentation and AI assistance are permitted, how much time is expected and whether cloud spending is required. Clarify ambiguous requirements before building. Never include secrets or employer data. Explain any AI assistance and verify the work yourself.</p>
@@ -304,32 +352,32 @@
       </div>
     </section>
 
-    <section class="step exercise" id="coding" data-x="30000" data-y="0" data-chapter="Coding">
-      <p class="exercise-time">💻 Coding exercise · 8 minutes</p>
+    <section class="step" id="coding" data-x="30000" data-y="0" data-chapter="Coding">
       <h2>Error counts by service</h2>
-      <pre><code>{"service":"api","status":503}
+      <p class="example-label">Sample application log</p>
+      <pre data-substep="1"><code>{"service":"api","status":503}
 {"service":"web","status":200}
 not-json
 {"service":"api","status":500}</code></pre>
-      <p>Count HTTP 5xx records by service.<br />Report malformed records without crashing.<br />Return services sorted by name.</p>
-      <p class="small-callout">Expected: api = 2 errors, 1 malformed record.</p>
+      <p><span data-substep="2">The parser counts HTTP 5xx records by service,</span><br /><span data-substep="3">reports malformed records separately,</span><br /><span data-substep="4">and sorts services by name.</span></p>
+      <p class="takeaway" data-substep="5">The sample has two API errors and one malformed record.</p>
       <div class="notes">
-        <p>This is an original practice exercise, not a copied employer interview. Candidates can write pseudocode or use a familiar language. Ask them to clarify the contract first.</p>
-        <p>Suggested contract: each line is a JSON object with a nonempty string service and an integer status from 100 to 599. Extra fields are allowed. Invalid JSON, missing fields, invalid types or out-of-range status count as malformed. Boolean status is invalid even in languages where bool is an integer subtype. Blank lines count as malformed in this exercise. Count only 500–599 as errors.</p>
-        <p>For the sample, service api has two errors, web has none and there is one malformed line. Return only services with errors. Start with the sample, then test empty input, a 499/500 boundary, missing service and a noninteger status.</p>
+        <p>Present the log sample as a coding interview example. Explain that a candidate starts by clarifying the input and output before choosing an implementation.</p>
+        <p>Each line should be a JSON object with a nonempty string service and an integer status from 100 to 599. Extra fields are allowed. Invalid JSON, blank lines, missing fields, invalid types and out-of-range status codes count as malformed. Boolean status is invalid even in languages where bool is an integer subtype. Only statuses from 500 to 599 count as server errors.</p>
+        <p>Walk through the sample. Service api has two errors, service web has none and one line is malformed. The result lists only services with errors. Explain how empty input, the 499/500 boundary, a missing service and a noninteger status would test the implementation.</p>
         <p>Source for the approach of clarification, testing and edge cases: <a href="https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing">Microsoft technical interview guidance</a>.</p>
       </div>
     </section>
 
     <section class="step" id="coding-debrief" data-x="31500" data-y="0" data-chapter="Coding">
       <h2>What the coding round reveals</h2>
-      <ol class="number-list">
-        <li>Clarify inputs and the meaning of “malformed”.</li>
-        <li>Explain a simple plan before implementing it.</li>
-        <li>Test normal, empty and invalid input.</li>
-        <li>Discuss time, memory and a larger workload.</li>
+      <ol class="number-list spaced-list">
+        <li data-substep="1">Clarify inputs and the meaning of “malformed”.</li>
+        <li data-substep="2">Explain a simple plan before implementing it.</li>
+        <li data-substep="3">Test normal, empty and invalid input.</li>
+        <li data-substep="4">Discuss time, memory and a larger workload.</li>
       </ol>
-      <p class="takeaway">Talk through your reasoning and respond to feedback.</p>
+      <p class="takeaway" data-substep="5">Talk through your reasoning and respond to feedback.</p>
       <div class="notes">
         <p>A straightforward solution parses each line, validates the fields and increments a dictionary of error counts. Track malformed lines separately and sort service names for deterministic output.</p>
         <p>For n records and k services with errors, aggregation is O(n) plus the cost of reading/parsing the input. Sorting adds O(k log k). Counts use O(k) memory. A streaming solution avoids retaining every log line. Discuss untrusted large records or unbounded service cardinality if asked to scale the design.</p>
@@ -338,16 +386,19 @@ not-json
       </div>
     </section>
 
-    <section class="step exercise" id="system-design" data-x="33000" data-y="0" data-chapter="System design">
-      <p class="exercise-time">🧠 Design exercise · 8 minutes</p>
-      <h2>Workshop registration</h2>
-      <p class="lead">A campus event has 200 places.<br />Registration opens at noon.</p>
-      <p>Students must not receive duplicate bookings.<br />The organiser must not oversell the event.<br />Confirmation email can arrive later.</p>
-      <p class="prompt">Clarify the workload, sketch a design, then add a failure.</p>
+    <section class="step" id="system-design" data-x="33000" data-y="0" data-chapter="System design">
+      <h2>System design interviews</h2>
+      <p class="lead" data-substep="1">Interviewers assess how you turn an<br />open-ended problem into a workable design.</p>
+      <ul class="icon-list spaced-list">
+        <li data-substep="2"><span aria-hidden="true">🎯</span> Clarify user needs, expected scale and constraints.</li>
+        <li data-substep="3"><span aria-hidden="true">🧩</span> Sketch a simple design and trace a request through it.</li>
+        <li data-substep="4"><span aria-hidden="true">🔎</span> Discuss what happens under load or when a dependency fails.</li>
+      </ul>
+      <p class="takeaway" data-substep="5">Explain what each design choice improves and what it costs.</p>
       <div class="notes">
-        <p>Ask about expected users, peak arrival rate, response time, identity, cancellations and what a successful booking means. The given capacity is a fictional exercise assumption, not a measured workload.</p>
-        <p>Start with a web client, an API and a database. Explore a transaction or conditional write to prevent overselling, a unique booking constraint and an idempotency key for duplicate retries. Move email off the critical path using a durable queue or outbox and make the consumer idempotent.</p>
-        <p>Add a traffic spike, a lost response after a successful booking, a failed database or email dependency. Ask how the design limits load, measures user outcomes and recovers. The important discussion is about requirements and failure modes.</p>
+        <p>Interview formats and expected depth vary by role. Explain that a candidate can establish who uses the system, what success looks like and how much traffic it should handle before choosing components.</p>
+        <p>A simple starting design gives the interviewer something concrete to discuss. Tracing one request exposes where data is stored, where failures can occur and how operators would detect them. When a constraint changes, explain which choice would change and why.</p>
+        <p>See <a href="https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing">Microsoft's technical interview guidance</a> for one employer's approach to system design.</p>
       </div>
     </section>
 
@@ -356,15 +407,15 @@ not-json
       <table>
         <thead><tr><th>Concern</th><th>A useful question</th></tr></thead>
         <tbody>
-          <tr><td>Consistency</td><td>What prevents selling the last place twice?</td></tr>
-          <tr><td>Partial failure</td><td>What happens after a timeout or retry?</td></tr>
-          <tr><td>Capacity</td><td>Where does load queue or get rejected?</td></tr>
-          <tr><td>Operations</td><td>How do we observe, change and recover it?</td></tr>
+          <tr data-substep="1"><td>Consistency</td><td>Which updates must stay consistent when requests overlap?</td></tr>
+          <tr data-substep="2"><td>Partial failure</td><td>What happens after a timeout or retry?</td></tr>
+          <tr data-substep="3"><td>Capacity</td><td>Where does load queue or get rejected?</td></tr>
+          <tr data-substep="4"><td>Operations</td><td>How do we observe, change and recover it?</td></tr>
         </tbody>
       </table>
-      <p class="small-callout">Also discuss access control, personal data and cost.</p>
+      <p class="takeaway" data-substep="5">Also discuss access control, personal data and cost.</p>
       <div class="notes">
-        <p>A simple system with explicit assumptions is an appropriate starting point. Add components when a requirement justifies them. A cache alone cannot guarantee correctness for the last available place.</p>
+        <p>A simple system with explicit assumptions is an appropriate starting point. Add components when a requirement justifies them. Explain how the design keeps shared data correct when requests overlap.</p>
         <p>Discuss timeouts, bounded retries with jitter, overload protection, database constraints, backups and recovery tests. Explain which metrics represent successful user journeys. Consider safe deployment, secret handling and least privilege.</p>
         <p>Source for distributed systems and networking interview themes: <a href="https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing">Microsoft technical interview guidance</a>.</p>
       </div>
@@ -373,11 +424,14 @@ not-json
     <section class="step" id="sre-fundamentals" data-x="36000" data-y="0" data-chapter="SRE fundamentals">
       <h2>Reliability starts with the user</h2>
       <dl class="definition-list">
-        <div><dt>SLI</dt><dd>A measure of the service users receive.</dd></div>
-        <div><dt>SLO</dt><dd>The target for that measure over a window.</dd></div>
-        <div><dt>Error budget</dt><dd>The allowed unreliability within that target.</dd></div>
+        <div data-substep="1"><dt>SLI</dt><dd>A measure of the service users receive.</dd></div>
+        <div data-substep="2"><dt>SLO</dt><dd>The target for that measure over a window.</dd></div>
+        <div data-substep="3"><dt>Error budget</dt><dd>The allowed unreliability within that target.</dd></div>
       </dl>
-      <p class="metric-example">99.9% successful requests out of 1,000,000<br />allows 1,000 unsuccessful requests.</p>
+      <p class="metric-example">
+        <span data-substep="4">99.9% successful requests out of 1,000,000</span><br />
+        <span data-substep="5">allows 1,000 unsuccessful requests.</span>
+      </p>
       <div class="notes">
         <p>This is a request-based example. Define which requests are eligible and what counts as success. The 0.1% error budget is 1,000 bad requests out of 1,000,000 eligible requests in the chosen measurement window. Do not mix request-based and time-based availability calculations.</p>
         <p>An SLO helps prioritise reliability work and release risk. An SLA is a separate agreement that may include consequences. Other useful fundamentals include latency distributions, useful alerts, incident coordination, safe changes, capacity and learning after incidents.</p>
@@ -385,16 +439,22 @@ not-json
       </div>
     </section>
 
-    <section class="step exercise" id="incident" data-x="37500" data-y="0" data-chapter="SRE fundamentals">
-      <p class="exercise-time">🚨 Incident exercise · 5 minutes</p>
+    <section class="step" id="incident" data-x="37500" data-y="0" data-chapter="SRE fundamentals">
       <h2>Latency rises after a release</h2>
-      <p>p95 response time rises from 200 ms to 1.5 s.<br />The error rate stays flat.<br />Database connection use approaches its limit.</p>
-      <p class="lead">What do you need to know next?</p>
-      <p class="prompt">Choose evidence, a safe mitigation<br />and a way to verify user recovery.</p>
+      <p class="lead" data-substep="1"><span aria-hidden="true">🚨</span> p95 latency rises from 200 ms to 1.5 s.</p>
+      <p><span data-substep="2">The error rate stays flat.</span><br /><span data-substep="3">The database connection pool nears its limit.</span></p>
+      <ol class="number-list">
+        <li data-substep="4"><strong>Investigate.</strong> Check traces for database connection waits.</li>
+        <li data-substep="5"><strong>Mitigate.</strong> Consider rollback if the release is the likely cause.</li>
+        <li>
+          <span data-substep="6"><strong>Verify.</strong> Confirm latency recovers.</span>
+          <span data-substep="7">Check that errors stay flat.</span>
+        </li>
+      </ol>
       <div class="notes">
-        <p>All figures are fictional. Ask whether the same request mix and traffic level are being compared, how many users are affected, which endpoints slowed and whether the change is correlated with the release.</p>
-        <p>Useful evidence includes traces, query latency, connection pool waits, request concurrency, database load and a change timeline. Consider a reviewed rollback or reducing load if supported by evidence and an established recovery path. Scaling is not automatically safe if it increases pressure on a constrained database.</p>
-        <p>Communicate impact and uncertainty, involve the right people and keep a timeline. Verify user-facing latency, success and saturation over a suitable window. Discuss learning and prevention after recovery. Do not run live production commands in this workshop.</p>
+        <p>Use these fictional figures to show how requests can keep succeeding while users experience a slowdown. Compare affected endpoints, traffic and the release timeline before attributing the slowdown to the release.</p>
+        <p>Explain how traces can distinguish time waiting for a database connection from time spent running a query. A reviewed rollback makes sense when the evidence points to the release and there is a safe rollback path. Adding application instances could increase pressure on the database.</p>
+        <p>Walk through the recovery checks. Look for user-facing latency near its earlier baseline, a stable error rate and headroom in the connection pool. Communicate what recovered and what still needs investigation.</p>
         <p>Source: <a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE monitoring distributed systems</a>.</p>
       </div>
     </section>
@@ -402,10 +462,22 @@ not-json
     <section class="step" id="operating-systems" data-x="39000" data-y="0" data-chapter="Role-specific depth">
       <h2>Operating system depth varies</h2>
       <div class="two-col">
-        <div><h3>Linux 🐧</h3><p>Processes and permissions<br />Filesystems and sockets<br />Services and logs<br />CPU, memory and I/O pressure</p></div>
-        <div><h3>Windows 🪟</h3><p>Processes and access control<br />Services and Event Viewer<br />PowerShell automation<br />Performance counters and networking</p></div>
+        <div>
+          <h3>Linux <span aria-hidden="true">🐧</span></h3>
+          <ul class="os-topics">
+            <li><span aria-hidden="true">⚙️</span><span><span data-substep="1">Processes and permissions</span><br /><span data-substep="2">Filesystems and sockets</span></span></li>
+            <li><span aria-hidden="true">📊</span><span><span data-substep="3">Services and logs</span><br /><span data-substep="4">CPU, memory and I/O pressure</span></span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Windows <span aria-hidden="true">🪟</span></h3>
+          <ul class="os-topics">
+            <li><span aria-hidden="true">⚙️</span><span><span data-substep="5">Processes &amp; access control</span><br /><span data-substep="6">PowerShell automation</span></span></li>
+            <li><span aria-hidden="true">📊</span><span><span data-substep="7">Services and Event Viewer</span><br /><span data-substep="8">Performance counters<br />and networking</span></span></li>
+          </ul>
+        </div>
       </div>
-      <p class="takeaway">Explain how you investigate a symptom on the target OS.</p>
+      <p class="takeaway" data-substep="9">Explain how you investigate a symptom on the target OS.</p>
       <div class="notes">
         <p>Some roles require substantial Linux depth, others Windows or a mixed environment. Prepare for the platform stated in the job description. Discuss evidence for a process that cannot open a file, a service that cannot listen on a port or a host under memory pressure.</p>
         <p>Use operating-system-appropriate tools and explain their limits. Windows and Linux mechanisms differ. Kubernetes can run Windows worker workloads with specific support and limitations, so do not assume every container is Linux.</p>
@@ -416,11 +488,11 @@ not-json
     <section class="step" id="cloud" data-x="40500" data-y="0" data-chapter="Role-specific depth">
       <h2>Cloud experience means more than services</h2>
       <ul class="icon-list">
-        <li>🔐 Identity, permissions and secret handling</li>
-        <li>🌐 Networks, DNS and connectivity</li>
-        <li>💾 Compute, storage and managed services</li>
-        <li>🌍 Failure domains, recovery and capacity</li>
-        <li>💸 Infrastructure as code and cost awareness</li>
+        <li data-substep="1">🔐 Identity, permissions and secret handling</li>
+        <li data-substep="2">🌐 Networks, DNS and connectivity</li>
+        <li data-substep="3">💾 Compute, storage and managed services</li>
+        <li data-substep="4">🌍 Failure domains, recovery and capacity</li>
+        <li data-substep="5">💸 Infrastructure as code and cost awareness</li>
       </ul>
       <div class="notes">
         <p>Choose one provider to learn with depth, then map concepts across providers. A role may require AWS, Azure or Google Cloud specifically. A certification can structure learning, but practical explanations and evidence still matter.</p>
@@ -431,12 +503,12 @@ not-json
 
     <section class="step" id="kubernetes" data-x="42000" data-y="0" data-chapter="Role-specific depth">
       <h2>Containers &amp; Kubernetes</h2>
-      <p class="lead">“The Pod is running, but users<br />cannot reach the service.”</p>
+      <p class="lead" data-substep="1">“The Pod is running, but users<br />cannot reach the service.”</p>
       <ul class="icon-list">
-        <li>📦 Images, workloads and rollout behaviour</li>
-        <li>🌐 Services, endpoints, DNS and network access</li>
-        <li>🩺 Readiness, logs and dependency health</li>
-        <li>⚖️ Scheduling, requests, limits and capacity</li>
+        <li data-substep="2">📦 Images, workloads and rollout behaviour</li>
+        <li data-substep="3">🌐 Services, endpoints, DNS and network access</li>
+        <li data-substep="4">🩺 Readiness, logs and dependency health</li>
+        <li data-substep="5">⚖️ Scheduling, requests, limits and capacity</li>
       </ul>
       <div class="notes">
         <p>Many platform and SRE roles focus on container orchestration. Running is a Pod phase, not proof of readiness or end-to-end service health. Ask about readiness, Service selectors and EndpointSlices, ports, DNS, network policy and application listening behaviour.</p>
@@ -447,9 +519,13 @@ not-json
 
     <section class="step" id="unknowns" data-x="43500" data-y="0" data-chapter="Interview habits">
       <h2>When you do not know</h2>
-      <blockquote>“I haven't used that component.<br />Here is what I understand so far,<br />and how I would investigate.”</blockquote>
-      <p>State assumptions. Ask a useful question.<br />Connect to a concept you do know.<br />Explain how you would check your answer.</p>
-      <p class="takeaway">Confidence should follow evidence.</p>
+      <blockquote data-substep="1">“I haven't used that component.<br />Here is what I understand so far,<br />and how I would investigate.”</blockquote>
+      <ul class="icon-list">
+        <li><span data-substep="2"><span aria-hidden="true">💬</span> State assumptions.</span> <span data-substep="3">Ask a useful question.</span></li>
+        <li data-substep="4"><span aria-hidden="true">🧩</span> Connect to a concept you do know.</li>
+        <li data-substep="5"><span aria-hidden="true">🔎</span> Explain how you would check your answer.</li>
+      </ul>
+      <p class="takeaway" data-substep="6">Confidence should follow evidence.</p>
       <div class="notes">
         <p>Interviewers often want to see reasoning at the boundary of knowledge. It is useful to distinguish what is known, what is inferred and what needs checking. Do not bluff an unsafe command or invent production experience.</p>
         <p>If documentation or tools are allowed, explain what you would look up and how you would validate it. If stuck, summarise progress and ask for a hint. Show that feedback changes the investigation.</p>
@@ -458,12 +534,12 @@ not-json
 
     <section class="step" id="candidate-questions" data-x="45000" data-y="0" data-chapter="Interview habits">
       <h2>You are interviewing the team too</h2>
-      <ul class="questions-list">
-        <li>How do junior engineers learn and get feedback?</li>
-        <li>What does on-call involve, and who supports it?</li>
-        <li>How much time goes into engineering versus toil?</li>
-        <li>How do you handle incidents and risky changes?</li>
-        <li>What would success look like in the first 90 days?</li>
+      <ul class="icon-list">
+        <li data-substep="1"><span aria-hidden="true">🗣️</span> How do junior engineers learn and get feedback?</li>
+        <li data-substep="2"><span aria-hidden="true">☎️</span> What does on-call involve, and who supports it?</li>
+        <li data-substep="3"><span aria-hidden="true">🛠️</span> How much time goes into engineering versus toil?</li>
+        <li data-substep="4"><span aria-hidden="true">🚨</span> How do you handle incidents and risky changes?</li>
+        <li data-substep="5"><span aria-hidden="true">🎯</span> What would success look like in the first 90 days?</li>
       </ul>
       <div class="notes">
         <p>Ask for examples rather than only policy statements. Discuss mentoring, pairing, review, training time and the escalation path during incidents.</p>
@@ -475,8 +551,16 @@ not-json
     <section class="step image-slide" id="ai-toolbox" data-x="46500" data-y="0" data-chapter="AI & engineering judgment">
       <h2>AI belongs in the toolbox</h2>
       <div class="image-copy">
-        <div><p>Draft shell and CLI commands.<br />Write a small script or test.<br />Explain unfamiliar code.<br />Explore a debugging hypothesis.</p><p class="takeaway">Keep the ability to explain<br />and verify the result.</p></div>
-        <img src="/images/ai-toolbox.png" alt="An illustrated toolbox with an AI symbol" />
+        <div>
+          <ul class="icon-list">
+            <li data-substep="2"><span aria-hidden="true">⌨️</span> Draft shell and CLI commands.</li>
+            <li data-substep="3"><span aria-hidden="true">🧪</span> Write a small script or test.</li>
+            <li data-substep="4"><span aria-hidden="true">📖</span> Explain unfamiliar code.</li>
+            <li data-substep="5"><span aria-hidden="true">🔎</span> Explore a debugging hypothesis.</li>
+          </ul>
+          <p class="takeaway" data-substep="6">Keep the ability to explain<br />and verify the result.</p>
+        </div>
+        <img src="/images/ai-toolbox.png" alt="An illustrated toolbox with an AI symbol" data-substep="1" />
       </div>
       <div class="notes">
         <p>Language models can be useful for the short scripts, command construction and explanations engineers use frequently. Evaluate usefulness on the task at hand rather than assuming a universal productivity gain.</p>
@@ -488,9 +572,14 @@ not-json
     <section class="step image-slide" id="ai-confidence" data-x="48000" data-y="0" data-chapter="AI & engineering judgment">
       <h2>Fluent answers can be wrong</h2>
       <div class="image-copy">
-        <div><p>An explanation may sound expert<br />while missing a critical assumption.</p><p>A plausible command can target<br />the wrong account or delete data.</p><p class="takeaway">The consequences depend<br />on the authority we give it.</p></div>
-        <img src="/images/ai-armchair-expert.png" alt="An armchair wearing an Expert badge with an AI symbol" />
+        <div>
+          <p data-substep="1">An explanation may sound expert<br />while missing a critical assumption.</p>
+          <p data-substep="3">A plausible command can target<br />the wrong account or delete data.</p>
+          <p class="takeaway" data-substep="4">The consequences depend<br />on the authority we give it.</p>
+        </div>
+        <img src="/images/ai-armchair-expert.png" alt="An armchair wearing an Expert badge with an AI symbol" data-substep="2" />
       </div>
+      <p class="takeaway" data-substep="5">Avoid sounding like an armchair expert. Show what you checked.</p>
       <div class="notes">
         <p>Reuse the SREcon theme of the illusion of expertise. Knowing the vocabulary does not establish causal understanding. Engineers still need to identify targets, preconditions, side effects and failure modes.</p>
         <p>A local explanation carries different consequences from a tool with production write access. Use disposable labs, least privilege, explicit scope and appropriate human review. Never provide production credentials merely to make an AI workflow more convenient.</p>
@@ -498,29 +587,28 @@ not-json
       </div>
     </section>
 
-    <section class="step exercise" id="ai-review" data-x="49500" data-y="0" data-chapter="AI & engineering judgment">
-      <p class="exercise-time">🧐 Review exercise · 5 minutes</p>
+    <section class="step" id="ai-review" data-x="49500" data-y="0" data-chapter="AI & engineering judgment">
       <h2>“Clean up old logs”</h2>
       <p class="example-label">An AI proposes this command. Do not run it.</p>
-      <pre><code>find /var/log -type f -mtime +7 -delete</code></pre>
-      <p>Which machine and which files?<br />What are the retention and audit requirements?<br />What would you inspect before any deletion?</p>
-      <p class="takeaway">A correct-looking command can still be the wrong action.</p>
+      <pre data-substep="1"><code>find /var/log -type f -mtime +7 -delete</code></pre>
+      <p><span data-substep="2">A review confirms the target machine and files,</span><br /><span data-substep="3">checks retention and audit requirements,</span><br /><span data-substep="4">and identifies what would be deleted.</span></p>
+      <p class="takeaway" data-substep="5">A correct-looking command can still be the wrong action.</p>
       <div class="notes">
         <p>This command is discussion material only. The -delete action removes matching files recursively. Age selection uses find's modification-time rules, not a simple promise about business retention. Logs may be active, needed for investigations or managed by a rotation policy.</p>
-        <p>Ask for the target environment, approved scope, ownership, retention, backups and recovery. A preview without deletion can help inspect matches in an authorised disposable lab, but does not establish permission to delete or eliminate races between preview and action. A configured log-rotation policy may be a better solution.</p>
-        <p>Ask participants to explain every flag. No cloud access, production session or command execution is part of this exercise.</p>
+        <p>Describe how the target environment, approved scope, ownership, retention, backups and recovery affect the decision. A preview without deletion can help inspect matches in an authorised disposable lab, but does not establish permission to delete or eliminate races between preview and action. A configured log-rotation policy may be a better solution.</p>
+        <p>Walk through what each flag means and which assumptions the command leaves unresolved.</p>
       </div>
     </section>
 
     <section class="step" id="model-fluency" data-x="51000" data-y="0" data-chapter="AI & engineering judgment">
       <h2>Model fluency is useful evidence</h2>
-      <ul class="icon-list">
-        <li>☁️ Approved tools and APIs from major providers</li>
-        <li>🏠 Open-weight models in a local or hosted lab</li>
-        <li>🧪 Evaluation, retrieval and model adaptation</li>
-        <li>🔐 Data policy, licenses and tool permissions</li>
+      <ul class="icon-list spaced-list">
+        <li data-substep="1">☁️ Approved tools and APIs from major providers</li>
+        <li data-substep="2">🏠 Open-weight models in a local or hosted lab</li>
+        <li data-substep="3">🧪 Evaluation, retrieval and model adaptation</li>
+        <li data-substep="4">🔐 Data policy, licenses and tool permissions</li>
       </ul>
-      <p class="small-callout">Open-weight and open source describe different things.</p>
+      <p class="takeaway" data-substep="5">Open-weight and open source describe different things.</p>
       <div class="notes">
         <p>Examples of major providers include OpenAI, Anthropic, Google and Microsoft. Approval and data-handling policy matter more than familiarity with a particular brand. Experience with their tools or APIs can support a useful project discussion.</p>
         <p>Optional open-model projects can explore serving, quantization, retrieval, adapters or fine-tuning. Be clear about which changes adapt model weights and which change prompts or retrieval. Keep a baseline evaluation and measure regressions, latency and resource cost.</p>
@@ -531,13 +619,13 @@ not-json
 
     <section class="step" id="agents" data-x="52500" data-y="0" data-chapter="AI & engineering judgment">
       <h2>Multiple agents need coordination</h2>
-      <ol class="number-list">
-        <li>Split work into clearly bounded tasks.</li>
-        <li>Give each agent the context and tools it needs.</li>
-        <li>Combine outputs and resolve disagreements.</li>
-        <li>Verify the result against external evidence.</li>
+      <ol class="number-list spaced-list">
+        <li data-substep="1">Split work into clearly bounded tasks.</li>
+        <li data-substep="2">Give each agent the context and tools it needs.</li>
+        <li data-substep="3">Combine outputs and resolve disagreements.</li>
+        <li data-substep="4">Verify the result against external evidence.</li>
       </ol>
-      <p class="takeaway">More agents add cost and failure paths.</p>
+      <p class="takeaway" data-substep="5">More agents add cost and failure paths.</p>
       <div class="notes">
         <p>Example: one agent implements a small change, another checks requirements and another explores relevant documentation. Parallel work is useful when tasks are independent. Shared files and assumptions create coordination problems.</p>
         <p>Agreement among agents is not proof: they can share the same mistaken context or copy the same error. Use tests, primary sources, observable outputs and appropriate review. Set limits for tokens, tool calls, retries, time and authority.</p>
@@ -547,15 +635,15 @@ not-json
 
     <section class="step" id="model-cost" data-x="54000" data-y="0" data-chapter="AI & engineering judgment">
       <h2>Choose models by measured results</h2>
-      <p class="lead">Use the least costly configuration<br />that meets the task's quality bar.</p>
+      <p class="lead" data-substep="1">Use the least costly configuration<br />that meets the task's quality bar.</p>
       <table class="compact-table">
         <tbody>
-          <tr><th>Routine transformation</th><td>Try an adequate smaller model first.</td></tr>
-          <tr><th>Ambiguous reasoning</th><td>Compare a stronger model or more reasoning.</td></tr>
-          <tr><th>High-impact action</th><td>Require evidence and appropriate authority.</td></tr>
+          <tr data-substep="2"><th>Routine transformation</th><td>Try an adequate smaller model first.</td></tr>
+          <tr data-substep="3"><th>Ambiguous reasoning</th><td>Compare a stronger model or more reasoning.</td></tr>
+          <tr data-substep="4"><th>High-impact action</th><td>Require evidence and appropriate authority.</td></tr>
         </tbody>
       </table>
-      <p class="small-callout">Measure quality, latency, total cost and verification effort.</p>
+      <p class="takeaway" data-substep="5">Measure quality, latency, total cost and verification effort.</p>
       <div class="notes">
         <p>A cheap call can become expensive if it causes retries, repair work or failures. Track input/output token use, model price, reasoning budget, latency, tool costs, retries and the human effort needed to verify the result. Local inference also has hardware and operating costs.</p>
         <p>Reasoning controls differ by model and may affect billed tokens and latency. Test a small representative task set, define acceptance criteria, compare settings and add an escalation rule. Do not assume maximum reasoning is always necessary or that a smaller model is always cheaper per successful task.</p>
@@ -563,10 +651,14 @@ not-json
       </div>
     </section>
 
-    <section class="step" id="open-model-project" data-x="55500" data-y="0" data-chapter="AI & engineering judgment">
+    <section class="step spaced-points" id="open-model-project" data-x="55500" data-y="0" data-chapter="AI & engineering judgment">
       <h2>An optional AI portfolio project</h2>
-      <p>Run an open-weight model on a bounded task.<br />Compare it with an approved hosted model.<br />Record correctness, latency and cost.<br />Explain one failure and the checks you added.</p>
-      <p class="takeaway">An agent framework such as OpenClaw<br />can extend the experiment.</p>
+      <div class="big-emoji" aria-hidden="true" data-substep="1">🧪</div>
+      <p data-substep="2">Run an open-weight model on a bounded task.</p>
+      <p data-substep="3">Compare it with an approved hosted model.</p>
+      <p data-substep="4">Record correctness, latency and cost.</p>
+      <p data-substep="5">Explain one failure and the checks you added.</p>
+      <p class="takeaway" data-substep="6">An agent framework such as OpenClaw<br />can extend the experiment.</p>
       <div class="notes">
         <p>Choose a low-risk task such as classifying synthetic incidents or checking a toy configuration. Keep the dataset and evaluation criteria fixed. If adapting a model, explain the baseline, the data, the method and whether held-out performance improved.</p>
         <p>OpenClaw is an agent framework/runtime, not a language model or a fine-tuning method. Its multi-agent routing supports separate workspaces, sessions and model configurations. Those workspaces alone are not a security sandbox. Use a disposable environment, synthetic data and restricted tools. Review third-party components before granting access.</p>
@@ -577,12 +669,12 @@ not-json
     <section class="step" id="practice-plan" data-x="57000" data-y="0" data-chapter="Next steps">
       <h2>A month of focused practice</h2>
       <ol class="practice-plan">
-        <li><strong>Week 1</strong><span>Choose a role and tailor the CV to it.</span></li>
-        <li><strong>Week 2</strong><span>Build or improve one small, explainable project.</span></li>
-        <li><strong>Week 3</strong><span>Practise coding, design and incident reasoning.</span></li>
-        <li><strong>Week 4</strong><span>Run a mock interview and close one evidence gap.</span></li>
+        <li data-substep="1"><strong>Week 1</strong><span>Choose a role and tailor the CV to it.</span></li>
+        <li data-substep="2"><strong>Week 2</strong><span>Build or improve one small, explainable project.</span></li>
+        <li data-substep="3"><strong>Week 3</strong><span>Practise coding, design and incident reasoning.</span></li>
+        <li data-substep="4"><strong>Week 4</strong><span>Run a mock interview and close one evidence gap.</span></li>
       </ol>
-      <p class="takeaway">Keep a short record of decisions and what you learned.</p>
+      <p class="takeaway" data-substep="5">Keep a short record of decisions and what you learned.</p>
       <div class="notes">
         <p>This is a suggested plan that can fit around other commitments. Use a small achievable project rather than trying to master every tool in a month.</p>
         <p>Pair with someone, explain answers aloud and rotate interviewer/candidate roles. After each session choose one concrete improvement. Review the actual job description before prioritising Linux, Windows, a particular cloud or Kubernetes depth.</p>
@@ -592,15 +684,15 @@ not-json
     <section class="step" id="takeaways" data-x="58500" data-y="0" data-chapter="Next steps">
       <h2>What to take into the interview</h2>
       <ul class="icon-list takeaway-list">
-        <li>🛠️ A project you understand and can demonstrate</li>
-        <li>📄 A clear CV tailored to the actual role</li>
-        <li>🔎 Evidence behind each claim and each decision</li>
-        <li>🤝 Curiosity, honesty and an ability to learn</li>
-        <li>🤖 AI skills supported by engineering judgment</li>
+        <li data-substep="1">🛠️ A project you understand and can demonstrate</li>
+        <li data-substep="2">📄 A clear CV tailored to the actual role</li>
+        <li data-substep="3">🔎 Evidence behind each claim and each decision</li>
+        <li data-substep="4">🤝 Curiosity, honesty and an ability to learn</li>
+        <li data-substep="5">🤖 AI skills supported by engineering judgment</li>
       </ul>
       <div class="notes">
-        <p>Bring the discussion back to the opening examples of things participants enjoyed building or fixing. Those experiences can become useful evidence when described clearly and honestly.</p>
-        <p>Invite each participant to name one next step. Leave room for questions about the reality of the work, learning routes and interview preparation.</p>
+        <p>Point out how things attendees have built or fixed can become useful evidence when described clearly and honestly.</p>
+        <p>Suggest one next step attendees can take after the session. Leave room for questions about the reality of the work, learning routes and interview preparation.</p>
       </div>
     </section>
 
@@ -608,26 +700,26 @@ not-json
       <div class="big-emoji" aria-hidden="true">💬</div>
       <h2>Questions &amp; discussion</h2>
       <p class="lead">What would you like to try next?</p>
+      <p class="small-callout">Post your questions in the Q&amp;A box.</p>
       <p class="handle">Andrew Hatch · @hatchman76</p>
-      <p><a href="/resources.html">Workshop reading &amp; exercises</a></p>
-      <p class="site-address">devopsworkshop.hatchman76.com</p>
+      <p><a href="/resources.html">Workshop reading &amp; optional practice</a></p>
+      <p class="site-address"><a href="https://devopsworkshop26.hatchman76.com/">devopsworkshop26.hatchman76.com</a></p>
       <div class="notes">
-        <p>The resources page contains links to the primary sources used for the workshop and the exercise briefs. It is available without presentation navigation and can be printed separately.</p>
+        <p>The resources page contains links to the workshop sources and practice prompts for after the session. It is available without presentation navigation and can be printed separately.</p>
       </div>
     </section>
   </main>
 
-  <nav class="presentation-nav" aria-label="Presentation controls">
-    <button id="previous" type="button" aria-label="Previous slide">← Back</button>
-    <button id="contents-button" type="button" aria-haspopup="dialog">Slides</button>
-    <span id="slide-status" role="status" aria-live="polite">1 / 41</span>
-    <button id="notes-button" type="button" aria-haspopup="dialog">Notes</button>
-    <button id="next" type="button" aria-label="Next slide">Next →</button>
-  </nav>
+  <span id="slide-status" class="visually-hidden" role="status"></span>
   <dialog id="contents-dialog" aria-labelledby="contents-heading">
     <header><h2 id="contents-heading">Workshop slides</h2><button type="button" data-close aria-label="Close slide list">Close ✕</button></header>
+    <div class="touch-menu-actions">
+      <p>Swipe left to advance or right to go back.</p>
+      <button id="menu-notes" type="button" aria-haspopup="dialog" aria-controls="notes-dialog">Speaker notes</button>
+      <a href="/resources.html">Workshop resources</a>
+    </div>
     <ol id="contents-list"></ol>
-    <p class="keyboard-help">← → move between slides · Home / End · N notes · G slide list · Esc close</p>
+    <p class="keyboard-help">← → go back or advance · Home restart · End last slide · N notes · G slide list · Esc close</p>
   </dialog>
   <dialog id="notes-dialog" aria-labelledby="notes-heading">
     <header><h2 id="notes-heading">Speaker notes</h2><button type="button" data-close aria-label="Close speaker notes">Close ✕</button></header>

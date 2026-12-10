@@ -14,7 +14,7 @@ data "aws_route53_zone" "root" {
 
 resource "aws_iam_policy" "devopsworkshop" {
   name        = "DevOpsWorkshopDeployPermissions"
-  description = "Hosting and publication permissions for devopsworkshop.hatchman76.com"
+  description = "Hosting and publication permissions for the DevOps workshop"
 
   lifecycle {
     precondition {
@@ -166,7 +166,7 @@ resource "aws_iam_policy" "devopsworkshop" {
             "acm:ValidationMethod"   = "DNS"
           }
           "ForAllValues:StringEquals" = {
-            "acm:DomainNames" = [var.content_bucket_name]
+            "acm:DomainNames" = [var.domain_name]
           }
         }
       },
@@ -219,7 +219,7 @@ resource "aws_iam_policy" "devopsworkshop" {
         Resource = data.aws_route53_zone.root.arn
         Condition = {
           "ForAllValues:StringEquals" = {
-            "route53:ChangeResourceRecordSetsNormalizedRecordNames" = [var.content_bucket_name]
+            "route53:ChangeResourceRecordSetsNormalizedRecordNames" = [var.domain_name]
             "route53:ChangeResourceRecordSetsRecordTypes"           = ["A", "AAAA"]
           }
         }
@@ -231,7 +231,7 @@ resource "aws_iam_policy" "devopsworkshop" {
         Resource = data.aws_route53_zone.root.arn
         Condition = {
           "ForAllValues:StringLike" = {
-            "route53:ChangeResourceRecordSetsNormalizedRecordNames" = ["_*.${var.content_bucket_name}"]
+            "route53:ChangeResourceRecordSetsNormalizedRecordNames" = ["_*.${var.domain_name}"]
           }
           "ForAllValues:StringEquals" = {
             "route53:ChangeResourceRecordSetsRecordTypes" = ["CNAME"]

@@ -24,5 +24,11 @@ variable "deploy_role_name" {
 variable "content_bucket_name" {
   description = "Workshop presentation content bucket"
   type        = string
-  default     = "devopsworkshop.hatchman76.com"
+  default     = "devopsworkshop26-736654693886"
+}
+
+variable "domain_name" {
+  description = "Fully qualified domain name for the workshop certificate and DNS records"
+  type        = string
+  default     = "devopsworkshop26.hatchman76.com"
 }

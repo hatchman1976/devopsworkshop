@@ -3,7 +3,8 @@ set -euo pipefail
 
 readonly EXPECTED_PROFILE="hatchman76"
 readonly EXPECTED_ACCOUNT_ID="736654693886"
-readonly EXPECTED_DOMAIN="devopsworkshop.hatchman76.com"
+readonly EXPECTED_DOMAIN="devopsworkshop26.hatchman76.com"
+readonly EXPECTED_BUCKET="devopsworkshop26-736654693886"
 readonly PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 readonly TERRAFORM_BIN="${WORKSHOP_TERRAFORM:-terraform}"
 
@@ -11,6 +12,9 @@ if [[ "${AWS_PROFILE:-}" != "${EXPECTED_PROFILE}" ]]; then
   echo "Refusing deployment: set AWS_PROFILE=${EXPECTED_PROFILE}." >&2
   exit 1
 fi
+
+# Run version managers from the workshop root so they see .terraform-version.
+cd "${PROJECT_ROOT}"
 
 for command_name in aws node npm "${TERRAFORM_BIN}"; do
   if ! command -v "${command_name}" >/dev/null 2>&1; then
@@ -36,7 +40,6 @@ if [[ "${actual_account_id}" != "${EXPECTED_ACCOUNT_ID}" ]]; then
   exit 1
 fi
 
-cd "${PROJECT_ROOT}"
 npm run check
 
 state_account_id="$("${TERRAFORM_BIN}" -chdir=terraform output -raw aws_account_id)"
@@ -44,11 +47,11 @@ bucket_name="$("${TERRAFORM_BIN}" -chdir=terraform output -raw s3_bucket_name)"
 origin_domain="$("${TERRAFORM_BIN}" -chdir=terraform output -raw s3_origin_domain_name)"
 distribution_id="$("${TERRAFORM_BIN}" -chdir=terraform output -raw cloudfront_distribution_id)"
 
-if [[ "${state_account_id}" != "${EXPECTED_ACCOUNT_ID}" || "${bucket_name}" != "${EXPECTED_DOMAIN}" ]]; then
+if [[ "${state_account_id}" != "${EXPECTED_ACCOUNT_ID}" || "${bucket_name}" != "${EXPECTED_BUCKET}" ]]; then
   echo "Refusing deployment: Terraform outputs do not describe the personal devopsworkshop site." >&2
   exit 1
 fi
-if [[ ! "${distribution_id}" =~ ^[A-Z0-9]+$ || ! "${origin_domain}" =~ ^devopsworkshop\.hatchman76\.com\.s3\.[a-z0-9-]+\.amazonaws\.com$ ]]; then
+if [[ ! "${distribution_id}" =~ ^[A-Z0-9]+$ || ! "${origin_domain}" =~ ^${EXPECTED_BUCKET}\.s3\.[a-z0-9-]+\.amazonaws\.com$ ]]; then
   echo "Refusing deployment: invalid CloudFront distribution or regional S3 origin." >&2
   exit 1
 fi

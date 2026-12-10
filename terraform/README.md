@@ -1,8 +1,8 @@
 # Personal AWS hosting
 
-This configuration prepares `https://devopsworkshop.hatchman76.com` in personal AWS account **736654693886**. It follows the QCon hosting pattern: Terraform owns the infrastructure, and the separate human-run deployment script publishes `src/`.
+This configuration prepares `https://devopsworkshop26.hatchman76.com` in personal AWS account **736654693886**. Terraform owns the infrastructure, and the separate human-run deployment script publishes `src/`.
 
-The site uses a private, encrypted, versioned S3 bucket behind CloudFront Origin Access Control. CloudFront redirects HTTP to HTTPS, applies the AWS managed security headers policy and uses an ACM certificate in `us-east-1`. Route 53 provides IPv4 and IPv6 aliases. Direct S3 object reads are denied, including reads of historical object versions. The CloudFront URL is public.
+The site uses the private, encrypted, versioned S3 bucket `devopsworkshop26-736654693886` behind CloudFront Origin Access Control. CloudFront redirects HTTP to HTTPS, applies the AWS managed security headers policy and uses an ACM certificate in `us-east-1`. Route 53 provides IPv4 and IPv6 aliases. Only this CloudFront distribution can read S3 objects. Direct reads of historical object versions are also denied. The deployment role can list the bucket and publish content.
 
 ## Prerequisites
 
@@ -48,7 +48,7 @@ If the required Terraform version is outside `PATH`, set `WORKSHOP_TERRAFORM` to
 
 ## Inputs and limits
 
-Defaults target this site and account. [terraform.tfvars.example](terraform.tfvars.example) documents the available inputs. The human deployment script intentionally fixes the hostname, account and profile; changing the Terraform hostname also requires a deliberate matching script and bootstrap-policy update.
+Defaults target this site and account. [terraform.tfvars.example](terraform.tfvars.example) documents the available inputs. The deployment script fixes the hostname, bucket, account and profile. Keep the main root, bootstrap permissions and deployment script aligned if the hostname or bucket changes.
 
 The CloudFront cache key includes the optional `v` query parameter for asset versions. Browsers revalidate assets and CloudFront invalidation clears edge caches after publication. Certificate validation and distribution changes can take several minutes. An account-backed plan, IAM validation and live HTTPS verification remain required before the site can be considered deployed.
 

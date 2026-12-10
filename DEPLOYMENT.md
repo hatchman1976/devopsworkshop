@@ -1,6 +1,6 @@
 # Human-run deployment
 
-The prepared destination is **https://devopsworkshop.hatchman76.com**, in personal AWS account **736654693886**. These instructions do not imply that the site has been deployed.
+The deployment targets **https://devopsworkshop26.hatchman76.com**, in personal AWS account **736654693886**. The private origin is `devopsworkshop26-736654693886`.
 
 The commands below are for a **human-only privileged terminal**. The assistant must not execute Terraform applies, IAM changes, S3 uploads or CloudFront invalidations. Use the personal profiles shown below and retain the provider and backend account guards.
 
@@ -52,7 +52,7 @@ terraform -chdir=terraform plan -out=devopsworkshop.tfplan
 terraform -chdir=terraform show devopsworkshop.tfplan
 ```
 
-The reviewed plan should target only this workshop's bucket, CloudFront resources, certificate and DNS records. It must not change QCon or any employer resources. Apply the saved plan manually:
+The reviewed plan should target only this workshop's bucket, CloudFront resources, certificate and DNS records. If the existing workshop state records a bucket or DNS name from an earlier deployment, review the migration before applying a plan that replaces those resources. Apply the saved plan manually:
 
 ```bash
 terraform -chdir=terraform apply devopsworkshop.tfplan
@@ -74,10 +74,15 @@ If Terraform is outside `PATH`, use its full path:
 AWS_PROFILE=hatchman76 WORKSHOP_TERRAFORM=/absolute/path/to/terraform ./scripts/deploy.sh
 ```
 
-The script fails before writes when the profile, account, state outputs, distribution, hostname or origin do not match the workshop. It requires the CloudFront distribution to report `Deployed`, publishes assets first and `index.html` last, then submits an invalidation. Its sync removes obsolete files only in `devopsworkshop.hatchman76.com`.
+The script fails before writes when the profile, account, state outputs, distribution, hostname or origin do not match the workshop. It requires the CloudFront distribution to report `Deployed`, publishes assets first and `index.html` last, then submits an invalidation. Its sync removes obsolete files only in `devopsworkshop26-736654693886`.
 
 ## 5. Verify HTTPS and navigation
 
-Once invalidation completes, open [the workshop](https://devopsworkshop.hatchman76.com/). Confirm the opening slide, local images and fonts, left/right navigation, speaker notes and a late slide. Test HTTP redirection and confirm that direct S3 object URLs return access denied. Check the certificate hostname and browser console for failed requests.
+Once invalidation completes, open [the workshop](https://devopsworkshop26.hatchman76.com/). Confirm the opening slide, local images and fonts, left/right navigation, speaker notes and a late slide. Check the certificate hostname and browser console for failed requests. The first request below should redirect to HTTPS. The second should return `403`.
+
+```bash
+curl -IsS http://devopsworkshop26.hatchman76.com/
+curl -IsS https://devopsworkshop26-736654693886.s3.us-east-1.amazonaws.com/index.html
+```
 
 For future content updates, repeat local source checks and visual review, then run the human publication script. Terraform changes require a fresh reviewed plan. Keep plans, state, `.terraform/`, credentials and local `.tfvars` files out of Git.

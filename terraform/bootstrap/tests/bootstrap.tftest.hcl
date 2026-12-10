@@ -48,12 +48,21 @@ run "scoped_hosting_permissions" {
   }
 
   assert {
+    condition = anytrue([
+      for statement in jsondecode(aws_iam_policy.devopsworkshop.policy).Statement :
+      statement.Sid == "DeployWorkshopContent" &&
+      statement.Resource == "arn:aws:s3:::devopsworkshop26-736654693886/*"
+    ])
+    error_message = "Publication must target the private bucket and use a separate hostname for DNS."
+  }
+
+  assert {
     condition = alltrue([
       for statement in jsondecode(aws_iam_policy.devopsworkshop.policy).Statement :
       statement.Resource == data.aws_route53_zone.root.arn &&
-      try(statement.Condition["ForAllValues:StringEquals"]["route53:ChangeResourceRecordSetsNormalizedRecordNames"] == ["devopsworkshop.hatchman76.com"], false) ||
+      try(statement.Condition["ForAllValues:StringEquals"]["route53:ChangeResourceRecordSetsNormalizedRecordNames"] == ["devopsworkshop26.hatchman76.com"], false) ||
       statement.Resource == data.aws_route53_zone.root.arn &&
-      try(statement.Condition["ForAllValues:StringLike"]["route53:ChangeResourceRecordSetsNormalizedRecordNames"] == ["_*.devopsworkshop.hatchman76.com"], false)
+      try(statement.Condition["ForAllValues:StringLike"]["route53:ChangeResourceRecordSetsNormalizedRecordNames"] == ["_*.devopsworkshop26.hatchman76.com"], false)
       if contains(flatten([statement.Action]), "route53:ChangeResourceRecordSets")
     ])
     error_message = "DNS writes must be restricted to this hosted zone's site aliases and certificate-validation records."
@@ -69,7 +78,7 @@ run "scoped_hosting_permissions" {
       contains(flatten([statement.Action]), "acm:RequestCertificate") &&
       try(statement.Condition.StringEquals["aws:RequestedRegion"] == "us-east-1", false) &&
       try(statement.Condition.StringEquals["acm:ValidationMethod"] == "DNS", false) &&
-      try(statement.Condition["ForAllValues:StringEquals"]["acm:DomainNames"] == ["devopsworkshop.hatchman76.com"], false)
+      try(statement.Condition["ForAllValues:StringEquals"]["acm:DomainNames"] == ["devopsworkshop26.hatchman76.com"], false)
     ])
     error_message = "CloudFront creation must carry the project tag, and certificate requests must match this site and region."
   }

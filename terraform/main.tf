@@ -54,7 +54,7 @@ resource "aws_acm_certificate_validation" "site" {
 # ---------- Private S3 content bucket ----------
 
 resource "aws_s3_bucket" "content" {
-  bucket = var.domain_name
+  bucket = var.content_bucket_name
 
   lifecycle {
     precondition {
@@ -202,6 +202,11 @@ resource "aws_cloudfront_distribution" "site" {
 resource "aws_s3_bucket_policy" "content" {
   bucket = aws_s3_bucket.content.id
 
+  depends_on = [
+    aws_s3_bucket_ownership_controls.content,
+    aws_s3_bucket_public_access_block.content,
+  ]
+
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -253,6 +258,8 @@ resource "aws_s3_bucket_policy" "content" {
 
 resource "aws_route53_record" "site" {
   for_each = toset(["A", "AAAA"])
+
+  depends_on = [aws_s3_bucket_policy.content]
 
   zone_id = data.aws_route53_zone.root.zone_id
   name    = var.domain_name

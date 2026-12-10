@@ -10,8 +10,8 @@ mock_provider "aws" {
   }
   mock_resource "aws_s3_bucket" {
     defaults = {
-      arn                         = "arn:aws:s3:::devopsworkshop.hatchman76.com"
-      bucket_regional_domain_name = "devopsworkshop.hatchman76.com.s3.us-east-1.amazonaws.com"
+      arn                         = "arn:aws:s3:::devopsworkshop26-736654693886"
+      bucket_regional_domain_name = "devopsworkshop26-736654693886.s3.us-east-1.amazonaws.com"
     }
   }
   mock_resource "aws_cloudfront_distribution" {
@@ -37,8 +37,8 @@ mock_provider "aws" {
     defaults = {
       arn = "arn:aws:acm:us-east-1:736654693886:certificate/devopsworkshop-test"
       domain_validation_options = [{
-        domain_name           = "devopsworkshop.hatchman76.com"
-        resource_record_name  = "_test.devopsworkshop.hatchman76.com"
+        domain_name           = "devopsworkshop26.hatchman76.com"
+        resource_record_name  = "_test.devopsworkshop26.hatchman76.com"
         resource_record_type  = "CNAME"
         resource_record_value = "_test.acm-validations.aws."
       }]
@@ -51,7 +51,7 @@ run "private_https_site" {
 
   assert {
     condition = (
-      aws_s3_bucket.content.bucket == "devopsworkshop.hatchman76.com" &&
+      aws_s3_bucket.content.bucket == "devopsworkshop26-736654693886" &&
       aws_s3_bucket_public_access_block.content.block_public_acls &&
       aws_s3_bucket_public_access_block.content.block_public_policy &&
       aws_s3_bucket_public_access_block.content.ignore_public_acls &&
@@ -70,7 +70,9 @@ run "private_https_site" {
       one(aws_cloudfront_distribution.site.origin).origin_access_control_id == aws_cloudfront_origin_access_control.site.id &&
       one(aws_cloudfront_distribution.site.default_cache_behavior).viewer_protocol_policy == "redirect-to-https" &&
       one(aws_cloudfront_distribution.site.viewer_certificate).minimum_protocol_version == "TLSv1.2_2021" &&
-      one(aws_cloudfront_distribution.site.aliases) == "devopsworkshop.hatchman76.com"
+      one(aws_cloudfront_distribution.site.aliases) == "devopsworkshop26.hatchman76.com" &&
+      aws_acm_certificate.site.domain_name == "devopsworkshop26.hatchman76.com" &&
+      output.site_url == "https://devopsworkshop26.hatchman76.com"
     )
     error_message = "CloudFront must use the private regional origin, sign every request and require modern HTTPS."
   }
@@ -78,7 +80,7 @@ run "private_https_site" {
   assert {
     condition = alltrue([
       for type in ["A", "AAAA"] :
-      aws_route53_record.site[type].name == "devopsworkshop.hatchman76.com" &&
+      aws_route53_record.site[type].name == "devopsworkshop26.hatchman76.com" &&
       one(aws_route53_record.site[type].alias).name == aws_cloudfront_distribution.site.domain_name
     ])
     error_message = "Both DNS address families must point the presentation hostname at CloudFront."
@@ -95,14 +97,21 @@ run "private_https_site" {
   }
 
   assert {
-    condition = anytrue([
+    condition = length([
+      for statement in jsondecode(aws_s3_bucket_policy.content.policy).Statement :
+      statement if statement.Effect == "Allow"
+      ]) == 1 && anytrue([
       for statement in jsondecode(aws_s3_bucket_policy.content.policy).Statement :
       statement.Effect == "Allow" &&
       try(statement.Principal.Service == "cloudfront.amazonaws.com", false) &&
+      statement.Action == "s3:GetObject" &&
+      statement.Resource == "${aws_s3_bucket.content.arn}/*" &&
       try(statement.Condition.StringEquals["AWS:SourceArn"] == aws_cloudfront_distribution.site.arn, false)
       ]) && anytrue([
       for statement in jsondecode(aws_s3_bucket_policy.content.policy).Statement :
       statement.Effect == "Deny" &&
+      try(statement.Principal == "*", false) &&
+      statement.Resource == "${aws_s3_bucket.content.arn}/*" &&
       contains(flatten([statement.Action]), "s3:GetObject") &&
       contains(flatten([statement.Action]), "s3:GetObjectVersion") &&
       try(statement.Condition.ArnNotEquals["AWS:SourceArn"] == aws_cloudfront_distribution.site.arn, false)

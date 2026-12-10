@@ -54,7 +54,7 @@ Role-specific depth can include Linux processes, permissions, filesystems, socke
 - Reasoning settings affect latency and billed token use. Exact controls differ by model and change over time, so teach evaluation and budgeting rather than a fixed “best” setting. [Claude platform: Extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)
 - **OpenClaw** is an agent framework/runtime, not a language model or a fine-tuning method. Its documented multi-agent setup provides separate workspaces, session state and model configuration. Workspace separation alone is not a hard security sandbox. Mention as an optional project example, with tool permissions and safe test boundaries. [OpenClaw: Multi-agent routing](https://docs.openclaw.ai/concepts/multi-agent)
 
-## Short workshop exercises
+## Optional follow-up practice
 
 1. **Role sorting, 3 minutes:** compare a developer self-service request, repetitive alert response and a risky deployment. Discuss who might own the work and what software could improve it.
 2. **CV rewrite, 5 minutes:** replace a vague fictional “world-class cloud expert” bullet with a truthful project, contribution and test result. Then tailor it to a Kubernetes role and a Windows role without inventing experience.
@@ -64,4 +64,4 @@ Role-specific depth can include Linux processes, permissions, filesystems, socke
 6. **SRE scenario, 5 minutes:** p95 latency rises after a release, errors remain flat and saturation increases. Ask what evidence to request, how to mitigate safely, and how to tell whether users recovered.
 7. **AI review, 5 minutes:** inspect an AI-generated command in a disposable example. Ask about target, permissions, read/write effects, failure modes and tests. No production credentials or real destructive command execution.
 
-Timing is a facilitator choice. Select exercises to suit the available session duration rather than implying every workshop must contain every exercise.
+The suggested times are for practice after the workshop.

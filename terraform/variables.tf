@@ -18,7 +18,18 @@ variable "aws_region" {
 variable "domain_name" {
   description = "Fully qualified domain name for the presentation"
   type        = string
-  default     = "devopsworkshop.hatchman76.com"
+  default     = "devopsworkshop26.hatchman76.com"
+}
+
+variable "content_bucket_name" {
+  description = "Dot-free S3 bucket name for the HTTPS origin"
+  type        = string
+  default     = "devopsworkshop26-736654693886"
+
+  validation {
+    condition     = can(regex("^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$", var.content_bucket_name))
+    error_message = "content_bucket_name must contain 3–63 lowercase letters, digits or hyphens and start and end with a letter or digit."
+  }
 }
 
 variable "root_domain" {

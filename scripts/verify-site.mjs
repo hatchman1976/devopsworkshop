@@ -47,6 +47,10 @@ for (let i = 0; i < openings.length; i += 1) {
   check(scale === firstScale, `${label}: slide scale must stay consistent for linear navigation`);
   check(/class=["'][^"']*\bnotes\b/.test(body), `${label}: missing speaker notes`);
   check(/<h[12]\b/.test(body), `${label}: missing visible heading`);
+  const markers = [...body.matchAll(/\bdata-substep\s*=\s*(["'])(.*?)\1/g)];
+  const substeps = [...new Set(markers.map((match) => Number(match[2])))].sort((a, b) => a - b);
+  if (i < 2 || a.id === 'questions') check(substeps.length === 0, `${label}: slide must appear in full`);
+  else check(substeps.length > 0 && substeps.every((number, index) => number === index + 1), `${label}: substep numbers must be consecutive starting at 1`);
 }
 
 const localAssets = new Set();

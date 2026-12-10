@@ -8,8 +8,9 @@ import { fileURLToPath } from 'node:url';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const account = '736654693886';
-const domain = 'devopsworkshop.hatchman76.com';
-const origin = `${domain}.s3.us-east-1.amazonaws.com`;
+const domain = 'devopsworkshop26.hatchman76.com';
+const bucket = 'devopsworkshop26-736654693886';
+const origin = `${bucket}.s3.us-east-1.amazonaws.com`;
 const distributionId = 'EWORKSHOPTEST';
 const validDistribution = {
   Distribution: {
@@ -92,7 +93,7 @@ function runDeployment({
         MOCK_OVERRIDE_TERRAFORM_VERSION: overrideVersion,
         MOCK_OUTPUTS: JSON.stringify({
           aws_account_id: account,
-          s3_bucket_name: domain,
+          s3_bucket_name: bucket,
           s3_origin_domain_name: origin,
           cloudfront_distribution_id: distributionId,
           ...outputs,
@@ -159,6 +160,7 @@ test('rejects other profiles, accounts, and mismatched Terraform outputs before 
   assertRefused({ identity: '111122223333' });
   assertRefused({ outputs: { aws_account_id: '111122223333' } });
   assertRefused({ outputs: { s3_bucket_name: 'another-site.example.com' } });
+  assertRefused({ outputs: { s3_bucket_name: domain } });
   assertRefused({ outputs: { s3_origin_domain_name: 'another-site.s3.us-east-1.amazonaws.com' } });
   assertRefused({ outputs: { cloudfront_distribution_id: '' } });
 });
@@ -188,12 +190,12 @@ test('publishes assets, revalidating HTML, then invalidates only the verified di
   ]);
   for (const args of awsCalls) assert.deepEqual(args.slice(0, 2), ['--profile', 'hatchman76']);
   const sync = awsCalls[2];
-  assert.equal(sync[5], `s3://${domain}/`);
+  assert.equal(sync[5], `s3://${bucket}/`);
   assert.ok(sync.includes('--delete'));
   assert.equal(sync[sync.indexOf('--exclude') + 1], 'index.html');
   assert.equal(sync[sync.indexOf('--cache-control') + 1], 'public,max-age=0,must-revalidate,s-maxage=86400');
   const html = awsCalls[3];
-  assert.deepEqual(html.slice(4, 6), ['src/index.html', `s3://${domain}/index.html`]);
+  assert.deepEqual(html.slice(4, 6), ['src/index.html', `s3://${bucket}/index.html`]);
   assert.equal(html[html.indexOf('--content-type') + 1], 'text/html; charset=utf-8');
   assert.equal(html[html.indexOf('--cache-control') + 1], 'no-cache,max-age=0,must-revalidate');
   const invalidation = awsCalls[4];
