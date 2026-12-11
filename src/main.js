@@ -7,7 +7,8 @@
     const elements = Array.from(slide.querySelectorAll("[data-substep]"));
     // Elements with the same number reveal together.
     const count = new Set(elements.map(element => Number(element.dataset.substep))).size;
-    return { elements, count };
+    const initialSubstep = slide.hasAttribute("data-initial-substep") ? Number(slide.dataset.initialSubstep) : null;
+    return { elements, count, initialSubstep };
   });
   const portraitReader = window.matchMedia("(max-width: 600px) and (orientation: portrait)");
   const status = document.getElementById("slide-status");
@@ -19,6 +20,7 @@
   const contentsList = document.getElementById("contents-list");
   let current = -1;
   let revealed = null;
+  let firstReveal = 0;
   let api;
 
   function title(slide) {
@@ -29,7 +31,7 @@
     return slides.includes(slide) ? slide : null;
   }
   function announceSlide() {
-    const part = revealed === null ? "" : `, part ${revealed + 1} of ${substeps[current].count + 1}`;
+    const part = revealed === null ? "" : `, part ${revealed - firstReveal + 1} of ${substeps[current].count - firstReveal + 1}`;
     status.textContent = `Slide ${current + 1} of ${slides.length}: ${title(slides[current])}${part}`;
   }
   function setSubstepVisibility(index, count) {
@@ -58,7 +60,11 @@
     // Leave previously opened slides complete on the canvas until a restart.
     if (revealed !== null) setRevealCount(null);
     current = index;
-    setRevealCount(count);
+    const { elements, initialSubstep } = substeps[index];
+    const upcoming = elements[0]?.classList.contains("substep-pending");
+    const start = count ?? (upcoming ? initialSubstep : null);
+    firstReveal = start ?? 0;
+    setRevealCount(start);
     root.style.setProperty("--slide-index", current);
     slide.scrollTop = 0;
     announceSlide();
@@ -90,7 +96,7 @@
   function move(direction) {
     if (revealed !== null) {
       const next = revealed + direction;
-      if (next >= 0 && next <= substeps[current].count) {
+      if (next >= firstReveal && next <= substeps[current].count) {
         reveal(next);
         return;
       }
@@ -209,6 +215,6 @@
   });
   sync(root.querySelector(".step.active") || slides[0]);
   portraitReader.addEventListener("change", event => {
-    if (event.matches) reveal(null);
+    if (event.matches && substeps[current]?.initialSubstep === null) reveal(null);
   });
 })();

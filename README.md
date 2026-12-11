@@ -24,13 +24,13 @@ Open http://127.0.0.1:8001/ . The companion reading and practice page is http://
 Controls:
 
 - **Right**, **Page Down**, or **Space** reveals one item or advances to the next slide. **Left**, **Page Up**, or **Shift+Space** goes back.
-- Welcome, Workshop Q&A and Questions & discussion appear in full. Starting with WHOAMI, upcoming reveals stay hidden as the camera approaches, and slides stay complete after you leave them.
+- Welcome, Workshop Q&A, I helped build these products and Questions & discussion appear in full. Starting with WHOAMI, upcoming reveals stay hidden as the camera approaches, and slides stay complete after you leave them.
 - **Home** restarts the presentation and resets the reveals. **End** opens the final slide in full.
 - **N**: speaker notes and sources. Notes are part of the public website.
 - **G**: slide list. **Esc** closes an open dialog.
-- Swipe horizontally on touch devices to advance or go back. Phone portrait shows each slide in full, with larger text and vertical scrolling for longer slides.
+- Swipe horizontally on touch devices to advance or go back. Phone portrait uses larger text and supports vertical scrolling for longer slides.
 - Open **Slide menu** on a touch device to jump to a slide, read speaker notes or open the workshop resources.
-- The slide list and shared slide URLs open the full slide. Reduced-motion preferences turn off the fades and camera animation.
+- The slide list, shared URLs and phone portrait normally open the full slide. On first entry to Hiring across countries in these modes, the maps and hiring summary appear with three individual reveals to follow. Reduced-motion preferences turn off the fades and camera animation.
 
 ## Workshop flow
 

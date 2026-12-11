@@ -145,6 +145,15 @@ try {
     for (let index = 0; index < ids.length; index += 1) {
       const id = ids[index];
       await go(id);
+      if (id === 'hiring-across-countries') {
+        await expectSubsteps(id, 4);
+        for (const revealed of [5, 6, 7]) {
+          if (portraitPhone) await swipe('left');
+          else await page.keyboard.press('ArrowRight');
+          await expectCurrent(id, `hiring substep ${revealed} advanced to another slide`);
+          await expectSubsteps(id, revealed);
+        }
+      }
       await expectSubsteps(id, null);
       const { issues, scrolls } = await page.locator('.step.active').evaluate((step, portrait) => {
         const slide = step.getBoundingClientRect();
@@ -209,7 +218,7 @@ try {
           }
           return '';
         }
-        if (index >= 2 && step.id !== 'questions') {
+        if (index >= 2 && !['hiring-experience', 'questions'].includes(step.id)) {
           const items = 'li, tbody tr, dl > div';
           for (const item of step.querySelectorAll(items)) {
             if (item.closest('.notes') || item.hasAttribute('data-substep')) continue;

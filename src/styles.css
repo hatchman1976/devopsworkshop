@@ -31,6 +31,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #163fa4;outline-offset:4p
 .step p{text-align:center;margin:24px 0}
 .step .lead{font-size:41px;line-height:1.25;font-weight:700;margin:32px 0}
 .step .takeaway{font-size:32px;line-height:1.3;font-weight:700;margin:32px 0 0}
+.step .interview-callout{font-size:41px;line-height:1.2;font-weight:700;text-wrap:balance}
 .step .career-callout{font-size:38px}
 .step .small-callout{font-size:25px;line-height:1.35;margin:24px 0 0}
 .step .notes{display:none}
@@ -62,20 +63,23 @@ button:focus-visible,a:focus-visible{outline:3px solid #163fa4;outline-offset:4p
 .whoami-employer{position:absolute;left:522px;top:194px}
 .whoami-slide .whoami-role{position:absolute;inset:464px 0 auto;margin:0;font-size:30px;font-weight:700;line-height:normal}
 .whoami-aws{position:absolute;left:62px;top:554px}
-.whoami-icon{position:relative}
-.whoami-icon::before{content:"";position:absolute;inset:var(--logo-backing,10%);border-radius:var(--logo-radius,0);background:#fff}
-.whoami-icon img{position:relative}
+.whoami-icon,.hiring-linkedin-logo{position:relative}
+:is(.whoami-icon,.hiring-linkedin-logo)::before{content:"";position:absolute;inset:var(--logo-backing,10%);border-radius:var(--logo-radius,0);background:#fff}
+:is(.whoami-icon,.hiring-linkedin-logo) img{position:relative}
 .whoami-data-centre{position:absolute;left:272px;top:554px;--logo-backing:24.231% 4.79% 1.968% 9.112%}
 .whoami-linkedin{position:absolute;left:432px;top:564px}
 .whoami-social{position:absolute;right:22px;bottom:74px;display:flex;align-items:flex-start;gap:20px}
 .whoami-social-icons{display:flex;flex-direction:column;gap:10px}
 .whoami-bluesky{--logo-backing:12%;--logo-radius:25%}
 .whoami-social .handle{margin:50px 11px 0;font-size:40px;line-height:normal}
-.hiring-employers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;max-width:760px;margin:80px auto 70px}
-.hiring-logo{display:grid;place-items:center;height:180px;padding:16px;background:#fff;border-radius:12px}
-.hiring-logo img{display:block;width:auto;max-width:100%;height:auto;max-height:90px}
-.hiring-maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:52px 0 34px}
-.hiring-maps img{display:block;width:100%;height:166px;object-fit:contain;filter:brightness(0)}
+.hiring-employers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;max-width:880px;margin:82px auto 0}
+.hiring-logo{display:grid;place-items:center;height:155px}
+.hiring-logo img{display:block;width:auto;max-width:100%;height:auto;max-height:108px}
+.hiring-employers figcaption span{display:block;margin-top:18px;font-size:.8em;line-height:1.25;text-wrap:balance}
+.hiring-employers .hiring-market{font-weight:400}
+.hiring-maps{--map-width:172px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:52px 0 34px}
+.hiring-maps figure{display:grid;grid-template-rows:calc(var(--map-width) + 4px) auto;justify-items:center;align-items:center}
+.hiring-maps img{display:block;width:min(100%,var(--map-width));height:auto;filter:brightness(0)}
 #hiring-across-countries>p{margin:16px 0;line-height:1.25;text-wrap:balance}
 :is(.hiring-employers,.hiring-maps) figure{margin:0;text-align:center}
 :is(.hiring-employers,.hiring-maps) figcaption{margin-top:20px;font-size:1.125em;font-weight:700}
@@ -191,6 +195,7 @@ dialog button{background:#b3d9ff;border:1px solid #163fa4;padding:9px 12px;borde
   .impress-enabled #impress{position:relative!important;inset:auto!important;perspective:none!important;transform:none!important;transition:none!important;min-width:0;min-height:0;overflow:hidden;touch-action:pan-y pinch-zoom}
   .impress-enabled #impress>div{display:grid;grid-auto-flow:column;grid-auto-columns:100%;grid-template-rows:minmax(0,1fr);position:relative!important;width:100%;height:100%;transform:translateX(calc(-100% * var(--slide-index,0)))!important;transform-style:flat!important;transition:transform .18s ease-out!important}
   #impress .step{position:relative!important;transform:none!important;transform-style:flat!important;width:100%;height:100%;min-width:0;overflow:auto;overscroll-behavior:contain;padding:20px max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));font-size:18px;overflow-wrap:anywhere}
+  [data-initial-substep] .substep-pending{opacity:0;visibility:hidden}
   .step h2,.whoami-slide h2{margin:0 0 18px;font-size:clamp(24px,7vw,34px);letter-spacing:-.6px}
   .step h3{font-size:21px;margin:12px 0}
   .step p{margin:14px 0}
@@ -204,16 +209,22 @@ dialog button{background:#b3d9ff;border:1px solid #163fa4;padding:9px 12px;borde
   .big-emoji{font-size:52px;margin:8px 0}
   .zoom-qa-example{height:auto;margin:16px 0}
   .zoom-qa-example img{width:min(290px,100%);transform:none}
-  .hiring-employers{gap:12px;margin:28px 0}
-  .hiring-logo{height:96px;padding:12px}
+  .hiring-employers{gap:12px;margin:26px 0 0}
+  .hiring-logo{height:80px}
   .hiring-logo img{max-height:58px}
-  .hiring-maps{gap:12px;margin:22px 0}
-  .hiring-maps img{height:78px}
+  .hiring-employers figcaption span{margin-top:10px}
+  .hiring-maps{--map-width:80px;gap:12px;margin:22px 0}
   #hiring-across-countries>p{margin:12px 0}
   :is(.hiring-employers,.hiring-maps) figcaption{margin-top:10px}
   .two-col,.image-copy{grid-template-columns:minmax(0,1fr);gap:14px;margin:16px 0}
   .two-col>div+div{border-left:0;border-top:2px solid #0003;padding:8px 0 0}
   .two-col p,.image-copy p,.image-copy .icon-list li,.os-topics,.step .evidence-example{font-size:18px}
+  #intersection .lead{margin-block:12px}
+  #intersection .two-col{gap:10px;margin-block:12px}
+  #intersection .two-col h3{margin:0 0 6px}
+  #intersection .two-col p{margin:0;line-height:1.35}
+  #intersection>p:not(.lead){margin:12px 0 0}
+  .step .interview-callout{font-size:21px}
   #operating-systems .two-col{gap:22px;margin-block:24px 26px}
   .os-topics{gap:18px;line-height:1.5}
   .image-copy img{max-width:320px;height:auto;max-height:245px;margin:auto}

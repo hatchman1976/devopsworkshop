@@ -49,8 +49,12 @@ for (let i = 0; i < openings.length; i += 1) {
   check(/<h[12]\b/.test(body), `${label}: missing visible heading`);
   const markers = [...body.matchAll(/\bdata-substep\s*=\s*(["'])(.*?)\1/g)];
   const substeps = [...new Set(markers.map((match) => Number(match[2])))].sort((a, b) => a - b);
-  if (i < 2 || a.id === 'questions') check(substeps.length === 0, `${label}: slide must appear in full`);
+  if (i < 2 || ['hiring-experience', 'questions'].includes(a.id)) check(substeps.length === 0, `${label}: slide must appear in full`);
   else check(substeps.length > 0 && substeps.every((number, index) => number === index + 1), `${label}: substep numbers must be consecutive starting at 1`);
+  if (a['data-initial-substep'] !== undefined) {
+    const initial = Number(a['data-initial-substep']);
+    check(Number.isInteger(initial) && initial >= 0 && initial < substeps.length, `${label}: initial substep must leave at least one reveal`);
+  }
 }
 
 const localAssets = new Set();
