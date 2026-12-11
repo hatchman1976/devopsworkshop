@@ -303,7 +303,7 @@
         </tbody>
       </table>
       <p class="takeaway" data-substep="4">Match emphasis honestly. Keep the underlying facts consistent.</p>
-      <p class="small-callout" data-substep="5">Link to one relevant post or recording alongside the project it explains.</p>
+      <p class="takeaway" data-substep="5">Link to one relevant post or recording alongside the project it explains.</p>
       <div class="notes">
         <p>Read the essential responsibilities and select the most relevant projects, internships or coursework. Use the employer's terminology when it truthfully describes the work. A personal project can be useful evidence when clearly labelled.</p>
         <p>Keep a longer private master record, then create a concise version for each application. A gap is a preparation opportunity, rather than a reason to invent experience or repeat keywords without context.</p>
@@ -419,7 +419,11 @@
 {"service":"web","status":200}
 not-json
 {"service":"api","status":500}</code></pre>
-      <p><span data-substep="2">The parser counts HTTP 5xx records by service,</span><br /><span data-substep="3">reports malformed records separately,</span><br /><span data-substep="4">and sorts services by name.</span></p>
+      <p class="code-description">
+        <span data-substep="2">The parser counts HTTP 5xx records by service,</span>
+        <span data-substep="3">reports malformed records separately,</span>
+        <span data-substep="4">and sorts services by name.</span>
+      </p>
       <p class="takeaway" data-substep="5">The sample has two API errors and one malformed record.</p>
       <div class="notes">
         <p>Present the log sample as a coding interview example. Explain that a candidate starts by clarifying the input and output before choosing an implementation.</p>
@@ -651,7 +655,11 @@ not-json
       <h2>“Clean up old logs”</h2>
       <p class="example-label">An AI proposes this command. Do not run it.</p>
       <pre data-substep="1"><code>find /var/log -type f -mtime +7 -delete</code></pre>
-      <p><span data-substep="2">A review confirms the target machine and files,</span><br /><span data-substep="3">checks retention and audit requirements,</span><br /><span data-substep="4">and identifies what would be deleted.</span></p>
+      <p class="code-description">
+        <span data-substep="2">A review confirms the target machine and files,</span>
+        <span data-substep="3">checks retention and audit requirements,</span>
+        <span data-substep="4">and identifies what would be deleted.</span>
+      </p>
       <p class="takeaway" data-substep="5">A correct-looking command can still be the wrong action.</p>
       <div class="notes">
         <p>This command is discussion material only. The -delete action removes matching files recursively. Age selection uses find's modification-time rules, not a simple promise about business retention. Logs may be active, needed for investigations or managed by a rotation policy.</p>

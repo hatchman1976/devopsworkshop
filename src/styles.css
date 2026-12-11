@@ -113,9 +113,9 @@ tbody th{font-weight:700;width:29%}
 #unknowns .takeaway{text-align:left}
 .step .example-label{font:21px var(--table);margin:0 0 22px;text-align:left}
 .step .evidence-example{text-align:left;font-size:32px;margin:35px 0}
+.step .code-description{text-align:left}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e6f2ff;border-left:4px solid #163fa4;padding:24px;margin:25px 0;font:26px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.5px}
 #ai-review pre{margin-block:34px 42px}
-#ai-review pre+p{line-height:1.7}
 #ai-review .takeaway{margin-top:50px}
 .definition-list{margin:54px 0 56px}
 .definition-list>div{display:grid;grid-template-columns:225px 1fr;gap:18px;padding:32px 0;border-bottom:2px solid #0003}
@@ -137,8 +137,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e6f2ff;border-left:4
 #toil .two-col{grid-template-columns:1fr 1.04fr;margin:56px 0 50px}
 #toil .two-col>div+div{padding-left:26px}
 #toil .two-col p{margin:18px 0 0}
-#tailoring table{margin:52px 0 50px}
-#tailoring th,#tailoring td{padding-block:31px}
+#tailoring table{margin:44px 0 36px}
+#tailoring th,#tailoring td{padding-block:26px}
+#tailoring .takeaway{text-wrap:balance}
 #model-cost table{margin-block:42px 40px}
 #model-cost :is(th,td){padding-block:25px}
 .spaced-points .big-emoji{margin-block:44px 34px}
@@ -247,7 +248,6 @@ dialog button{background:#b3d9ff;border:1px solid #163fa4;padding:9px 12px;borde
   .step blockquote{margin:18px 0;padding:10px 12px;font-size:20px}
   .step pre{font-size:15px;padding:12px;margin:12px 0}
   #ai-review pre{margin-block:20px 26px}
-  #ai-review pre+p{line-height:1.6}
   #ai-review .takeaway{margin-top:28px}
   .definition-list{margin:24px 0 28px}
   .definition-list>div{grid-template-columns:minmax(0,1fr);gap:6px;padding:16px 0}
