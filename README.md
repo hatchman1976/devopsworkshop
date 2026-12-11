@@ -2,7 +2,7 @@
 
 An [impress.js](https://impress.js.org/) workshop by Andrew Hatch for recent graduates exploring engineering careers at the intersection of software and infrastructure.
 
-The deck has **41 slides** with worked examples and speaker notes. It follows the recent QCon and SREcon theme: pale blue canvas, Archivo Black headings, Comic Neue body text, Open Sans tables, familiar artwork and emojis. Every slide sits on a horizontal canvas and navigation moves left to right without wrapping at either end.
+The deck has **43 slides** with worked examples and speaker notes. It follows the recent QCon and SREcon theme: pale blue canvas, Archivo Black headings, Comic Neue body text, Open Sans tables, familiar artwork and emojis. Every slide sits on a horizontal canvas and navigation moves left to right without wrapping at either end.
 
 - Intended site: https://devopsworkshop26.hatchman76.com
 - Intended personal repository: https://github.com/hatchman1976/devopsworkshop
@@ -38,16 +38,16 @@ The suggested session is **90 minutes**. Adjust discussion time for the audience
 
 | Slides | Focus | Suggested time |
 | --- | --- | --- |
-| 1–4 | Welcome, Q&A instructions and career background | 8 min |
-| 5–10 | Role definitions, foundations, automation and portfolio | 10 min |
-| 11–17 | Interview overview, ATS, tailoring and CV example | 15 min |
-| 18–20 | Recruiter, hiring manager and technical task | 6 min |
-| 21–24 | Coding walkthrough, system design interviews and tradeoffs | 20 min |
-| 25–31 | Incident walkthrough, OS/cloud/Kubernetes depth and questions | 13 min |
-| 32–38 | AI, command review, models, agents and cost | 12 min |
-| 39–41 | Practice plan, takeaways and discussion | 6 min |
+| 1–6 | Welcome, Q&A instructions, hiring experience and career background | 8 min |
+| 7–12 | Role definitions, foundations, automation and portfolio | 10 min |
+| 13–19 | Interview overview, ATS, tailoring and CV example | 15 min |
+| 20–22 | Recruiter, hiring manager and technical task | 6 min |
+| 23–26 | Coding walkthrough, system design interviews and tradeoffs | 20 min |
+| 27–33 | Incident walkthrough, OS/cloud/Kubernetes depth and questions | 13 min |
+| 34–40 | AI, command review, models, agents and cost | 12 min |
+| 41–43 | Practice plan, takeaways and discussion | 6 min |
 
-For 60 minutes, present the CV and incident examples and leave additional practice for follow-up. For 45 minutes, use slides 1–6, 9, 11–20, 25–26, 30–33 and 39–41, and reserve time for discussion. The slide list supports these jumps without changing the source deck.
+For 60 minutes, present the CV and incident examples and leave additional practice for follow-up. For 45 minutes, use slides 1–8, 11, 13–22, 27–28, 32–35 and 41–43, and reserve time for discussion. The slide list supports these jumps without changing the source deck.
 
 Slide notes include speaking cues, evidence limits and primary-source links. The resources page collects reading links and fictional examples for optional practice after the session.
 
@@ -58,7 +58,7 @@ Slide notes include speaking cues, evidence limits and primary-source links. The
 - Degree foundations support these roles, alongside practical experience and other routes. No claim is made that specialist courses do not exist.
 - Reduce repetitive toil through engineering while retaining useful human judgment.
 - Treat AI fluency as useful project evidence. Open-weight models, model adaptation and agent frameworks are optional areas for deeper experience rather than universal graduate requirements.
-- Career facts come from the existing SREcon26 and QCon26 presentations. Role credits are grouped themes, not a dated employment chronology.
+- Career background draws on the SREcon26 and QCon26 presentations and the presenter's account of their hiring experience. Role credits are grouped themes, not a dated employment chronology.
 
 [RESEARCH.md](RESEARCH.md) records the evidence and nuance. [src/ASSETS.md](src/ASSETS.md) records artwork, runtime and typography provenance. Fictional sample metrics must never be presented as a candidate's own results.
 

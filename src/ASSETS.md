@@ -8,6 +8,8 @@ This website uses the same presentation typography and pale blue canvas as the p
 - `fonts/open-sans.woff2`: Open Sans, reused from QCon26. Upstream: https://fonts.google.com/specimen/Open+Sans
 - Font license texts are retained in `fonts/` (SIL Open Font License).
 - `images/Australia.png`, `usa.png`, `thousand-eyes.png`, `map-pin-red-hi.png`, `aws.png`, `new-data-centre.png`, `Linkedin-Logo.png`, `medium-blog-icon.png` and `logo-bluesky.png`: WHOAMI artwork from `hatchman1976/qcon26` under `src/images/srecon26/`. Logos remain the property of their owners.
+- `images/seek-logo.png` is a PNG rendering of the header logo on the [About SEEK site](https://au.seek.com/about/en).
+- `images/india-map.png` is a silhouette rendered from public-domain [Natural Earth 1:110m Admin 0 country boundaries, version 5.1.1](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/).
 - `images/ai-toolbox.png`, `ai-armchair-expert.png`: existing illustrations from `hatchman1976/srecon26` reused for the presenter's AI discussion. They are illustrations, not documentary photographs.
 - The favicon uses the workshop's tools emoji. Emoji appearance depends on the operating system.
 - `images/zoom-qa-reference.png`: supplied workshop reference. The Q&A slide shows the annotated Zoom toolbar from the image.
